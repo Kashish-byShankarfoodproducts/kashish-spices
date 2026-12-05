@@ -13,7 +13,7 @@
  * ==============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { ProductModal } from './components/common/ProductModal';
@@ -28,16 +28,52 @@ import { AdminLogin } from './components/admin/AdminLogin';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { useAuth } from './context/AuthContext';
 import { useProducts } from './context/ProductContext';
+import { buildWhatsAppUrl } from './utils/links';
+
+type AppView = 'home' | 'catalog' | 'contact' | 'admin';
+
+const VIEW_PATHS: Record<AppView, string> = {
+  home: '/',
+  catalog: '/products',
+  contact: '/contact',
+  admin: '/admin',
+};
+
+function getViewFromPath(pathname: string): AppView {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  if (clean === '/products' || clean === '/catalog') return 'catalog';
+  if (clean === '/contact') return 'contact';
+  if (clean === '/admin') return 'admin';
+  return 'home';
+}
 
 export const App: React.FC = () => {
   // Navigation View State: 'home' | 'catalog' | 'contact' | 'admin'
-  const [currentView, setCurrentView] = useState<'home' | 'catalog' | 'contact' | 'admin'>('home');
+  const [currentView, setCurrentView] = useState<AppView>(() =>
+    typeof window !== 'undefined' ? getViewFromPath(window.location.pathname) : 'home'
+  );
   const { isAuthenticated } = useAuth();
   const { siteConfig } = useProducts();
+  const floatingWhatsAppUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    `Hello ${siteConfig.companyName}, I want to know more about ${siteConfig.shortBrand}`
+  );
 
-  // Scroll to top helper
-  const navigateTo = (view: 'home' | 'catalog' | 'contact' | 'admin') => {
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentView(getViewFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Scroll to top & sync browser URL
+  const navigateTo = (view: AppView) => {
     setCurrentView(view);
+    const targetPath = VIEW_PATHS[view];
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -88,34 +124,36 @@ export const App: React.FC = () => {
       <ProductModal />
 
       {/* 5. Floating WhatsApp Button for Direct Orders */}
-      <a
-        href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20Shankar%20Food%20Products%2C%20I%20want%20to%20know%20more%20about%20Kashish%20Masale`}
-        target="_blank"
-        rel="noreferrer"
-        style={{
-          position: 'fixed',
-          bottom: '24px',
-          right: '24px',
-          width: '54px',
-          height: '54px',
-          borderRadius: '50%',
-          background: '#25D366',
-          color: 'white',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '1.8rem',
-          boxShadow: '0 4px 20px rgba(37, 211, 102, 0.4)',
-          zIndex: 900,
-          transition: 'transform 0.2s ease',
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-        onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-        title="Chat on WhatsApp"
-        aria-label="Order or Chat on WhatsApp"
-      >
-        <i className="fa-brands fa-whatsapp"></i>
-      </a>
+      {floatingWhatsAppUrl && (
+        <a
+          href={floatingWhatsAppUrl}
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            width: '54px',
+            height: '54px',
+            borderRadius: '50%',
+            background: '#25D366',
+            color: 'white',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.8rem',
+            boxShadow: '0 4px 20px rgba(37, 211, 102, 0.4)',
+            zIndex: 900,
+            transition: 'transform 0.2s ease',
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
+          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          title="Chat on WhatsApp"
+          aria-label="Order or Chat on WhatsApp"
+        >
+          <i className="fa-brands fa-whatsapp"></i>
+        </a>
+      )}
     </div>
   );
 };

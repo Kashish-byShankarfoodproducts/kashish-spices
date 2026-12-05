@@ -16,7 +16,7 @@
  * ==============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useProducts } from '../../context/ProductContext';
 import { SiteConfig } from '../../types';
 import { storageService } from '../../services/storageService';
@@ -26,6 +26,10 @@ export const SiteCustomizer: React.FC = () => {
   const [formData, setFormData] = useState<SiteConfig>({ ...siteConfig });
   const [savedNotice, setSavedNotice] = useState(false);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+
+  useEffect(() => {
+    setFormData({ ...siteConfig });
+  }, [siteConfig]);
 
   const handleChange = (field: keyof SiteConfig, value: any) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -364,13 +368,20 @@ export const SiteCustomizer: React.FC = () => {
             </div>
 
             <div>
-              <label className="form-label">WhatsApp Number (e.g. 919213544074)</label>
+              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }}></i>
+                <span>WhatsApp Number (e.g. 919213544074)</span>
+              </label>
               <input
                 type="text"
                 className="form-control"
+                placeholder="919213544074"
                 value={formData.whatsappNumber}
                 onChange={(e) => handleChange('whatsappNumber', e.target.value)}
               />
+              <span style={{ fontSize: '0.76rem', color: 'var(--gray-500)', marginTop: '4px', display: 'block' }}>
+                Floating WhatsApp icon, Footer, Contact page aur Product inquiry me yahi number use hoga (country code 91 ke sath).
+              </span>
             </div>
 
             <div>
@@ -380,6 +391,48 @@ export const SiteCustomizer: React.FC = () => {
                 className="form-control"
                 value={formData.email}
                 onChange={(e) => handleChange('email', e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <i className="fa-brands fa-instagram" style={{ color: '#E1306C' }}></i>
+                <span>Instagram Profile Link (URL)</span>
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="https://instagram.com/yourpage"
+                value={formData.instagramUrl || ''}
+                onChange={(e) => handleChange('instagramUrl', e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <i className="fa-brands fa-facebook" style={{ color: '#1877F2' }}></i>
+                <span>Facebook Page Link (URL)</span>
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="https://facebook.com/yourpage"
+                value={formData.facebookUrl || ''}
+                onChange={(e) => handleChange('facebookUrl', e.target.value)}
+              />
+            </div>
+
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <i className="fa-solid fa-globe text-gold"></i>
+                <span>Website / Blog Link (Optional)</span>
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                placeholder="https://shankarfoodproducts.wordpress.com/"
+                value={formData.wordpressUrl || ''}
+                onChange={(e) => handleChange('wordpressUrl', e.target.value)}
               />
             </div>
 

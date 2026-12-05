@@ -9,6 +9,7 @@
 
 import React from 'react';
 import { useProducts } from '../../context/ProductContext';
+import { buildWhatsAppUrl, normalizeExternalUrl } from '../../utils/links';
 
 interface FooterProps {
   onNavigate: (view: 'home' | 'catalog' | 'contact' | 'admin') => void;
@@ -16,6 +17,12 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { siteConfig, setActiveCategory } = useProducts();
+  const facebookHref = normalizeExternalUrl(siteConfig.facebookUrl);
+  const instagramHref = normalizeExternalUrl(siteConfig.instagramUrl);
+  const whatsappHref = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    `Hello ${siteConfig.companyName}, I want to know more about ${siteConfig.shortBrand}`
+  );
 
   const handleCategoryClick = (catId: string) => {
     setActiveCategory(catId);
@@ -218,12 +225,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="footer-bottom">
           <p>&copy; {siteConfig.sinceYear} {siteConfig.companyName}. All Rights Reserved.</p>
           <div style={{ display: 'flex', gap: '16px', fontSize: '1.2rem', color: 'var(--gold)' }}>
-            <a href={siteConfig.facebookUrl || '#'} target="_blank" rel="noreferrer" title="Facebook">
-              <i className="fa-brands fa-facebook"></i>
-            </a>
-            <a href={siteConfig.instagramUrl || '#'} target="_blank" rel="noreferrer" title="Instagram">
-              <i className="fa-brands fa-instagram"></i>
-            </a>
+            {facebookHref && (
+              <a
+                href={facebookHref}
+                target="_blank"
+                rel="noreferrer"
+                title="Facebook"
+                aria-label="Facebook"
+              >
+                <i className="fa-brands fa-facebook"></i>
+              </a>
+            )}
+            {instagramHref && (
+              <a
+                href={instagramHref}
+                target="_blank"
+                rel="noreferrer"
+                title="Instagram"
+                aria-label="Instagram"
+              >
+                <i className="fa-brands fa-instagram"></i>
+              </a>
+            )}
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                title="WhatsApp"
+                aria-label="WhatsApp"
+              >
+                <i className="fa-brands fa-whatsapp"></i>
+              </a>
+            )}
           </div>
         </div>
       </div>

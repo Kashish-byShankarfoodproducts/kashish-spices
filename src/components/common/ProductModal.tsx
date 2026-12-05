@@ -21,6 +21,7 @@ import React, { useState, useEffect } from 'react';
 import { useProducts } from '../../context/ProductContext';
 import { VegBadge } from './VegBadge';
 import { PackagePlaceholder } from './PackagePlaceholder';
+import { buildWhatsAppUrl } from '../../utils/links';
 
 export const ProductModal: React.FC = () => {
   const { selectedProduct, isModalOpen, closeProductModal, siteConfig } = useProducts();
@@ -61,10 +62,11 @@ export const ProductModal: React.FC = () => {
   if (!isModalOpen || !selectedProduct) return null;
 
   // WhatsApp Inquiry URL generate karein
-  const whatsappMsg = encodeURIComponent(
-    `Hello ${siteConfig.companyName}, I would like to inquire about "${selectedProduct.title}". Please share wholesale/retail details.`
-  );
-  const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${whatsappMsg}`;
+  const whatsappUrl =
+    buildWhatsAppUrl(
+      siteConfig.whatsappNumber,
+      `Hello ${siteConfig.companyName}, I would like to inquire about "${selectedProduct.title}". Please share wholesale/retail details.`
+    ) || '#';
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();

@@ -11,6 +11,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useProducts } from '../../context/ProductContext';
+import { buildWhatsAppUrl } from '../../utils/links';
 
 // TypeScript declaration for window.hcaptcha
 declare global {
@@ -449,7 +450,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     Instant wholesale and dispatch chat
                   </p>
                   <a
-                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20Shankar%20Food%20Products`}
+                    href={
+                      buildWhatsAppUrl(
+                        siteConfig.whatsappNumber,
+                        `Hello ${siteConfig.companyName}`
+                      ) || '#'
+                    }
                     target="_blank"
                     rel="noreferrer"
                     style={{
