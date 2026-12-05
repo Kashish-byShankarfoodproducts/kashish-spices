@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shankarfoodproducts.co.in/sitemap.xml
+Sitemap: https://kashishbyshankarfoodproducts.co.in/sitemap.xml
