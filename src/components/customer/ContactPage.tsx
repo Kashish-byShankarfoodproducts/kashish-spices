@@ -268,31 +268,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
       {/* 2. Main Contact Section: Left Side Details + Right Side Form */}
       <section className="section bg-cream">
         <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '36px',
-              alignItems: 'start',
-            }}
-          >
+          <div className="contact-grid">
             {/* =========================================================
                 LEFT SIDE: 4 Detail Cards Stacked Vertically
                 ========================================================= */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
               {/* Card 1: Address */}
-              <div
-                style={{
-                  background: '#FFFFFF',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  border: '1.5px solid rgba(212, 160, 23, 0.35)',
-                  boxShadow: 'var(--shadow-sm)',
-                  display: 'flex',
-                  gap: '16px',
-                  transition: 'transform 0.2s, border-color 0.2s',
-                }}
-              >
+              <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -322,17 +304,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
               </div>
 
               {/* Card 2: Email Us */}
-              <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  border: '1.5px solid rgba(212, 160, 23, 0.35)',
-                  boxShadow: 'var(--shadow-sm)',
-                  display: 'flex',
-                  gap: '16px',
-                }}
-              >
+              <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -372,17 +344,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
               </div>
 
               {/* Card 3: Call Us */}
-              <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  border: '1.5px solid rgba(212, 160, 23, 0.35)',
-                  boxShadow: 'var(--shadow-sm)',
-                  display: 'flex',
-                  gap: '16px',
-                }}
-              >
+              <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -415,17 +377,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
               </div>
 
               {/* Card 4: WhatsApp */}
-              <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.95)',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  border: '1.5px solid rgba(212, 160, 23, 0.35)',
-                  boxShadow: 'var(--shadow-sm)',
-                  display: 'flex',
-                  gap: '16px',
-                }}
-              >
+              <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -477,15 +429,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
             {/* =========================================================
                 RIGHT SIDE: Fill-up Form (Trade & Customer Inquiry Form)
                 ========================================================= */}
-            <div
-              style={{
-                background: 'rgba(255, 255, 255, 0.98)',
-                borderRadius: '20px',
-                border: '2px solid var(--gold)',
-                padding: '36px 30px',
-                boxShadow: 'var(--shadow-md)',
-              }}
-            >
+            <div className="glass-surface contact-form-card">
               <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                 <span className="subtitle">Send a Message</span>
                 <h2 style={{ fontFamily: 'var(--font-heading)', color: 'var(--maroon)', fontSize: '1.75rem', marginTop: '4px' }}>

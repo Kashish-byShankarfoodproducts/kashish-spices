@@ -27,14 +27,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
   const { siteConfig } = useProducts();
   const { isAuthenticated } = useAuth();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Scroll detection for sticky compact header
+  // Scroll detection for sticky compact header & top progress line
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -45,7 +50,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
   };
 
   return (
-    <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+    <>
+      <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+      <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container header-container">
         {/* 1. Brand Logo */}
         <div
@@ -94,8 +101,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
         </div>
 
         {/* 2. Desktop Navigation Links */}
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-          <ul className="nav-links" style={{ display: window.innerWidth < 840 ? 'none' : 'flex' }}>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+          <ul className="nav-links desktop-nav-links">
             <li>
               <button
                 className={`nav-item ${currentView === 'home' ? 'active' : ''}`}
@@ -123,20 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           </ul>
 
           {/* FSSAI Badge */}
-          <div
-            style={{
-              display: window.innerWidth < 1000 ? 'none' : 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              color: 'var(--gold-light)',
-              fontSize: '0.78rem',
-              fontWeight: 600,
-              padding: '4px 10px',
-              background: 'rgba(0,0,0,0.2)',
-              borderRadius: '20px',
-              border: '1px solid rgba(212, 160, 23, 0.3)',
-            }}
-          >
+          <div className="fssai-pill">
             <i className="fa-solid fa-shield-halved text-gold"></i>
             <span>FSSAI: {siteConfig.fssaiNumber}</span>
           </div>
@@ -155,8 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
 
             {/* Mobile Hamburger Toggle */}
             <button
-              className="icon-btn"
-              style={{ display: window.innerWidth < 840 ? 'flex' : 'none' }}
+              className="icon-btn mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Mobile Menu"
             >
@@ -166,25 +159,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
         </nav>
       </div>
 
-      {/* Mobile Drawer Menu with Spice Blend */}
+      {/* Mobile Drawer Menu with Frosted Glass */}
       {mobileMenuOpen && (
-        <div
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            width: '100%',
-            background:
-              'linear-gradient(90deg, rgba(62, 8, 8, 0.97) 0%, rgba(95, 12, 14, 0.94) 70%, rgba(55, 7, 7, 0.97) 100%), url("/images/spice-bg.jpg") right center / cover no-repeat',
-            borderBottom: '2px solid var(--gold)',
-            padding: '20px',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            zIndex: 999,
-          }}
-        >
+        <div className="mobile-drawer-glass">
           <button
             style={{
               padding: '12px 16px',
@@ -248,5 +225,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
         </div>
       )}
     </header>
+    </>
   );
 };

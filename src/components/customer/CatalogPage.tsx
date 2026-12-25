@@ -114,7 +114,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
               lineHeight: 1.6,
             }}
           >
-            "{siteConfig.taglineHindi}" — Explore our pure, authentic range of Indian masalas and whole spices.
+            {siteConfig.taglineHindi?.trim() ? `"${siteConfig.taglineHindi}" — ` : ''}
+            Explore our pure, authentic range of Indian masalas and whole spices.
             Zero artificial preservatives, 100% natural aromatics.
           </p>
 
@@ -262,7 +263,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
 
           {/* Products Grid or Empty State */}
           {filteredProducts.length > 0 ? (
-            <div className="products-grid">
+            <div key={`${activeCategory}-${activeDietary}`} className="products-grid page-transition">
               {filteredProducts.map((product) => (
                 <SpiceCard key={product.id} product={product} />
               ))}

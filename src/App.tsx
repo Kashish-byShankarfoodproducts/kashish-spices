@@ -92,29 +92,31 @@ export const App: React.FC = () => {
 
       {/* 2. Main Page Views */}
       <main style={{ flexGrow: 1 }}>
-        {/* VIEW 1: HOME PAGE */}
-        {currentView === 'home' && (
-          <>
-            <HeroSection
-              onExploreClick={() => navigateTo('catalog')}
-              onContactClick={() => navigateTo('contact')}
-            />
-            <AboutSection onViewBlendsClick={() => navigateTo('catalog')} />
-            <FeaturedSection onExploreFullClick={() => navigateTo('catalog')} />
-            <WhyChooseUs />
-            <StatsSection />
-          </>
-        )}
+        <div key={currentView} className="page-transition">
+          {/* VIEW 1: HOME PAGE */}
+          {currentView === 'home' && (
+            <>
+              <HeroSection
+                onExploreClick={() => navigateTo('catalog')}
+                onContactClick={() => navigateTo('contact')}
+              />
+              <AboutSection onViewBlendsClick={() => navigateTo('catalog')} />
+              <FeaturedSection onExploreFullClick={() => navigateTo('catalog')} />
+              <WhyChooseUs />
+              <StatsSection />
+            </>
+          )}
 
-        {/* VIEW 2: PRODUCTS CATALOG PAGE */}
-        {currentView === 'catalog' && (
-          <CatalogPage onHomeClick={() => navigateTo('home')} />
-        )}
+          {/* VIEW 2: PRODUCTS CATALOG PAGE */}
+          {currentView === 'catalog' && (
+            <CatalogPage onHomeClick={() => navigateTo('home')} />
+          )}
 
-        {/* VIEW 3: CONTACT US PAGE */}
-        {currentView === 'contact' && (
-          <ContactPage onHomeClick={() => navigateTo('home')} />
-        )}
+          {/* VIEW 3: CONTACT US PAGE */}
+          {currentView === 'contact' && (
+            <ContactPage onHomeClick={() => navigateTo('home')} />
+          )}
+        </div>
       </main>
 
       {/* 3. Global Footer */}
@@ -129,25 +131,7 @@ export const App: React.FC = () => {
           href={floatingWhatsAppUrl}
           target="_blank"
           rel="noreferrer"
-          style={{
-            position: 'fixed',
-            bottom: '24px',
-            right: '24px',
-            width: '54px',
-            height: '54px',
-            borderRadius: '50%',
-            background: '#25D366',
-            color: 'white',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '1.8rem',
-            boxShadow: '0 4px 20px rgba(37, 211, 102, 0.4)',
-            zIndex: 900,
-            transition: 'transform 0.2s ease',
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.1)')}
-          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          className="whatsapp-float-btn"
           title="Chat on WhatsApp"
           aria-label="Order or Chat on WhatsApp"
         >

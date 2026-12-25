@@ -8,6 +8,7 @@
  */
 
 import React from 'react';
+import { Reveal } from '../common/Reveal';
 
 export const WhyChooseUs: React.FC = () => {
   const promises = [
@@ -31,64 +32,52 @@ export const WhyChooseUs: React.FC = () => {
   return (
     <section className="section bg-white">
       <div className="container">
-        <div className="section-header">
-          <span className="subtitle">Why Kashish?</span>
-          <h2>The Kashish Promise</h2>
-          <div className="divider">
-            <div className="divider-diamond"></div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '28px',
-          }}
-        >
-          {promises.map((item, idx) => (
-            <div
-              key={idx}
-              style={{
-                background: '#FFFFFF',
-                borderRadius: '16px',
-                padding: '36px 24px',
-                textAlign: 'center',
-                border: '1px solid var(--gray-200)',
-                boxShadow: 'var(--shadow-sm)',
-              }}
-            >
-              <div
-                style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '50%',
-                  background: 'rgba(139, 26, 26, 0.08)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 20px auto',
-                  fontSize: '1.6rem',
-                  color: 'var(--maroon)',
-                  border: '1px solid rgba(212, 160, 23, 0.4)',
-                }}
-              >
-                <i className={`fa-solid ${item.icon}`}></i>
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: '1.25rem',
-                  color: 'var(--gray-700)',
-                  marginBottom: '10px',
-                }}
-              >
-                {item.title}
-              </h3>
-              <p style={{ fontSize: '0.9rem', color: 'var(--gray-500)', lineHeight: 1.6 }}>
-                {item.desc}
-              </p>
+        <Reveal>
+          <div className="section-header">
+            <span className="subtitle">Why Kashish?</span>
+            <h2>The Kashish Promise</h2>
+            <div className="divider">
+              <div className="divider-diamond"></div>
             </div>
+          </div>
+        </Reveal>
+
+        <div className="promise-grid">
+          {promises.map((item, idx) => (
+            <Reveal key={idx} delayMs={idx * 90}>
+              <div className="glass-surface promise-card" style={{ height: '100%' }}>
+                <div
+                  style={{
+                    width: '64px',
+                    height: '64px',
+                    borderRadius: '50%',
+                    background: 'rgba(139, 26, 26, 0.08)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 20px auto',
+                    fontSize: '1.6rem',
+                    color: 'var(--maroon)',
+                    border: '1px solid rgba(212, 160, 23, 0.45)',
+                  }}
+                >
+                  <i className={`fa-solid ${item.icon}`}></i>
+                </div>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: '1.22rem',
+                    color: 'var(--gray-700)',
+                    marginBottom: '10px',
+                  }}
+                >
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '0.92rem', color: 'var(--gray-500)', lineHeight: 1.65 }}>
+                  {item.desc}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

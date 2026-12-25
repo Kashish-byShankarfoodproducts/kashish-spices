@@ -22,13 +22,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreClick, onCont
     <section className="hero">
       <div className="container">
         <div className="hero-content">
-          <h2 className="hero-subtitle">{siteConfig.heroSubtitle}</h2>
-          <h1 className="hero-brand">{siteConfig.heroBrand}</h1>
-          <p className="hero-tagline">{siteConfig.tagline}</p>
-          <p className="hero-tagline-hindi">"{siteConfig.taglineHindi}"</p>
+          <h2 className="hero-subtitle hero-anim-1">{siteConfig.heroSubtitle}</h2>
+          <h1 className="hero-brand hero-anim-2">{siteConfig.heroBrand}</h1>
+          <p className="hero-tagline hero-anim-3">{siteConfig.tagline}</p>
+          {siteConfig.taglineHindi?.trim() && (
+            <p className="hero-tagline-hindi hero-anim-3">"{siteConfig.taglineHindi}"</p>
+          )}
 
           {/* Key Badges */}
-          <div className="hero-badges">
+          <div className="hero-badges hero-anim-4">
             <div className="hero-badge">
               <i className="fa-solid fa-leaf text-gold"></i>
               <span>Zero Preservatives</span>
@@ -44,7 +46,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreClick, onCont
           </div>
 
           {/* Call-to-Action Buttons */}
-          <div className="hero-cta">
+          <div className="hero-cta hero-anim-5">
             <button className="btn btn-primary" onClick={onExploreClick}>
               <span>Explore Products</span>
               <i className="fa-solid fa-arrow-right"></i>
