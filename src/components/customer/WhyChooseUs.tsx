@@ -44,23 +44,9 @@ export const WhyChooseUs: React.FC = () => {
 
         <div className="promise-grid">
           {promises.map((item, idx) => (
-            <Reveal key={idx} delayMs={idx * 90}>
+            <Reveal key={idx} variant="scale" delayMs={idx * 100}>
               <div className="glass-surface promise-card" style={{ height: '100%' }}>
-                <div
-                  style={{
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: '50%',
-                    background: 'rgba(139, 26, 26, 0.08)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    margin: '0 auto 20px auto',
-                    fontSize: '1.6rem',
-                    color: 'var(--maroon)',
-                    border: '1px solid rgba(212, 160, 23, 0.45)',
-                  }}
-                >
+                <div className="promise-icon-badge">
                   <i className={`fa-solid ${item.icon}`}></i>
                 </div>
                 <h3

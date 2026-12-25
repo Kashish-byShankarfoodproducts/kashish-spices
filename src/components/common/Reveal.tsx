@@ -2,8 +2,7 @@
  * ==============================================================================
  * KASHISH BY SHANKAR FOOD PRODUCTS - Scroll Reveal Wrapper
  * ==============================================================================
- * Lightweight IntersectionObserver-based reveal animation.
- * Elements gently fade and glide into view once when scrolled into the viewport.
+ * Lightweight IntersectionObserver-based reveal animation with directional variants.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -11,6 +10,7 @@ import React, { useEffect, useRef, useState } from 'react';
 interface RevealProps {
   children: React.ReactNode;
   delayMs?: number;
+  variant?: 'up' | 'scale' | 'left' | 'right';
   className?: string;
   style?: React.CSSProperties;
 }
@@ -18,6 +18,7 @@ interface RevealProps {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delayMs = 0,
+  variant = 'up',
   className = '',
   style,
 }) => {
@@ -42,7 +43,7 @@ export const Reveal: React.FC<RevealProps> = ({
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     observer.observe(el);
@@ -52,7 +53,7 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
-      className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      className={`scroll-reveal reveal-${variant} ${visible ? 'is-visible' : ''} ${className}`.trim()}
       style={{
         transitionDelay: delayMs ? `${delayMs}ms` : undefined,
         ...style,

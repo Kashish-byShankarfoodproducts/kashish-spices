@@ -15,7 +15,7 @@
  * ==============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MasalaProduct } from '../../types';
 import { VegBadge } from './VegBadge';
 import { PackagePlaceholder } from './PackagePlaceholder';
@@ -27,6 +27,7 @@ interface SpiceCardProps {
 
 export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
   const { openProductModal } = useProducts();
+  const cardRef = useRef<HTMLDivElement>(null);
 
   // Normalize images array (multiple images support)
   const images: string[] =
@@ -44,6 +45,15 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
       ? Math.min(...product.weights.map((w) => w.price))
       : null;
 
+  // Pointer spotlight tracking for luxury glass sheen
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
   // Manual prev/next navigation within card without opening modal
   const handleManualPrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -57,8 +67,10 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
 
   return (
     <div
+      ref={cardRef}
       className="product-card"
       onClick={() => openProductModal(product)}
+      onMouseMove={handleMouseMove}
     >
       {/* 1. Top Badges Overlay */}
       {product.badge && (
@@ -81,6 +93,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
               src={images[currentImgIndex]}
               alt={`${product.title} - Photo ${currentImgIndex + 1}`}
               loading="lazy"
+              className="card-img-fade"
               style={{
                 width: '100%',
                 height: '100%',

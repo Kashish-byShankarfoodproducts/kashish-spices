@@ -526,21 +526,41 @@ input, textarea, select {
 }
 
 .nav-item {
+  position: relative;
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.95rem;
   font-weight: 500;
   padding: 6px 12px;
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background var(--transition-fast);
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-item:hover,
 .nav-item.active {
   color: var(--gold-light);
   background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -637,15 +657,63 @@ input, textarea, select {
   margin-bottom: var(--space-sm);
 }
 
+/* Hero Floating Golden Embers */
+.hero-embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-ember {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 215, 110, 0.95) 0%, rgba(212, 160, 23, 0.35) 55%, transparent 100%);
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.55);
+  animation: emberFloat linear infinite;
+}
+
+.ember-1 { left: 12%; width: 6px; height: 6px; animation-duration: 9s; animation-delay: 0s; }
+.ember-2 { left: 28%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: 2s; }
+.ember-3 { left: 46%; width: 7px; height: 7px; animation-duration: 10.5s; animation-delay: 4s; }
+.ember-4 { left: 64%; width: 5px; height: 5px; animation-duration: 11.5s; animation-delay: 1s; }
+.ember-5 { left: 79%; width: 6px; height: 6px; animation-duration: 9.5s; animation-delay: 3s; }
+.ember-6 { left: 90%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 5s; }
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245, 215, 110, 0.78);
+  animation: scrollCueBounce 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .hero-brand {
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 900;
   letter-spacing: 2px;
-  color: #FFFFFF;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(120deg, #FFFFFF 0%, #FFF3C4 35%, #F5D76E 50%, #FFFFFF 65%, #FFF3C4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
   line-height: 1.15;
   margin-bottom: var(--space-sm);
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both, goldTextShimmer 7s ease-in-out infinite;
 }
 
 .hero-tagline {
@@ -687,7 +755,14 @@ input, textarea, select {
   border-radius: var(--radius-full);
   font-size: 0.88rem;
   font-weight: 600;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
   -webkit-font-smoothing: antialiased;
+}
+
+.hero-badge:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(245, 215, 110, 0.72);
 }
 
 .hero-cta {
@@ -784,9 +859,11 @@ input, textarea, select {
 }
 
 .product-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  --mouse-x: 50%;
+  --mouse-y: 35%;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
   border-radius: var(--radius-lg);
   border: 1.5px solid rgba(212, 160, 23, 0.35);
   overflow: hidden;
@@ -795,13 +872,62 @@ input, textarea, select {
   flex-direction: column;
   position: relative;
   cursor: pointer;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Pointer-tracking warm gold spotlight */
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mouse-x) var(--mouse-y), rgba(245, 215, 110, 0.22), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Diagonal gold ribbon glass sheen */
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -140%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.48) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212, 160, 23, 0.85);
+  box-shadow: 0 18px 42px rgba(88, 11, 11, 0.14), 0 0 24px rgba(212, 160, 23, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover::after {
+  left: 165%;
 }
 
 [data-theme="dark"] .product-card {
   background: rgba(30, 14, 14, 0.76);
   border-color: rgba(245, 215, 110, 0.28);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: rgba(245, 215, 110, 0.75);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 26px rgba(245, 215, 110, 0.22);
 }
 
 .product-card-top {
@@ -824,6 +950,33 @@ input, textarea, select {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card-top img,
+.product-card:hover .placeholder-spice-img {
+  transform: scale(1.06);
+}
+
+.placeholder-spice-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-img-fade {
+  animation: imageFadeIn 0.32s ease-out;
+}
+
+.product-card h3 {
+  transition: color 0.25s ease;
+}
+
+.product-card:hover h3 {
+  color: var(--maroon);
+}
+
+.product-card:hover .price-indicator {
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.32), rgba(212, 160, 23, 0.22));
+  box-shadow: 0 2px 10px rgba(212, 160, 23, 0.25);
 }
 
 .product-badge-overlay {
@@ -1280,6 +1433,45 @@ input, textarea, select {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.about-heritage-card {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(140, 20, 20, 0.9) 0%, rgba(74, 14, 14, 0.94) 100%),
+    url('/images/spice-bg.jpg') center / cover no-repeat;
+  border-radius: 22px;
+  padding: clamp(28px, 4vw, 44px) 28px;
+  text-align: center;
+  border: 2px solid rgba(212, 160, 23, 0.85);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: white;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.about-heritage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(88, 11, 11, 0.28), 0 0 26px rgba(212, 160, 23, 0.28);
+}
+
+.about-emblem-ring {
+  animation: emblemGlowPulse 4.5s ease-in-out infinite;
+}
+
+.about-feature-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 160, 23, 0.72);
+  box-shadow: 0 10px 24px rgba(88, 11, 11, 0.1);
+}
+
 .promise-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
@@ -1287,9 +1479,58 @@ input, textarea, select {
 }
 
 .promise-card {
+  position: relative;
+  overflow: hidden;
   border-radius: 16px;
   padding: 34px 24px;
   text-align: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promise-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.promise-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(212, 160, 23, 0.85);
+  box-shadow: 0 16px 38px rgba(88, 11, 11, 0.12), 0 0 22px rgba(212, 160, 23, 0.24);
+}
+
+.promise-card:hover::after {
+  left: 160%;
+}
+
+.promise-icon-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(139, 26, 26, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+  font-size: 1.6rem;
+  color: var(--maroon);
+  border: 1px solid rgba(212, 160, 23, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promise-card:hover .promise-icon-badge {
+  transform: scale(1.1) rotate(-6deg);
+  background: linear-gradient(135deg, rgba(212, 160, 23, 0.22), rgba(139, 26, 26, 0.12));
+  box-shadow: 0 6px 18px rgba(212, 160, 23, 0.3);
 }
 
 .contact-grid {
@@ -1344,6 +1585,13 @@ input, textarea, select {
   border-radius: 16px;
   padding: clamp(18px, 2.5vw, 26px) 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+}
+
+.stat-glass-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(245, 215, 110, 0.65);
 }
 
 .stat-number {
@@ -1579,14 +1827,29 @@ input, textarea, select {
 /* ---------- Scroll Reveal & Page Transitions ---------- */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.3, 1), transform 0.7s cubic-bezier(0.22, 1, 0.3, 1);
   will-change: opacity, transform;
+}
+
+.scroll-reveal.reveal-up {
+  transform: translateY(26px);
+}
+
+.scroll-reveal.reveal-scale {
+  transform: translateY(18px) scale(0.96);
+}
+
+.scroll-reveal.reveal-left {
+  transform: translateX(-28px);
+}
+
+.scroll-reveal.reveal-right {
+  transform: translateX(28px);
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .page-transition {
@@ -1604,10 +1867,15 @@ input, textarea, select {
   to { transform: scale(1); opacity: 1; }
 }
 
+@keyframes imageFadeIn {
+  from { opacity: 0.35; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -1618,6 +1886,38 @@ input, textarea, select {
 @keyframes heroGlowPulse {
   0%, 100% { opacity: 0.8; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes goldTextShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-75vh) translateX(22px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollCueBounce {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.65; }
+  50% { transform: translate(-50%, 6px); opacity: 1; }
+}
+
+@keyframes emblemGlowPulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(212, 160, 23, 0.35); }
+  50% { box-shadow: 0 6px 34px rgba(245, 215, 110, 0.62); }
 }
 
 @keyframes btnGoldSweep {
@@ -1658,6 +1958,7 @@ input, textarea, select {
   .hero-anim-3,
   .hero-anim-4,
   .hero-anim-5,
+  .hero-brand,
   .page-transition {
     animation: none !important;
     transition: none !important;
@@ -1666,7 +1967,10 @@ input, textarea, select {
   }
   .btn-primary::after,
   .whatsapp-float-btn::before,
-  .hero::before {
+  .hero::before,
+  .hero-ember,
+  .hero-scroll-cue,
+  .about-emblem-ring {
     animation: none !important;
   }
 }

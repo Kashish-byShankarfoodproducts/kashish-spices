@@ -135,11 +135,11 @@ export const ProductModal: React.FC = () => {
                     key={activeImgIndex}
                     src={images[activeImgIndex]}
                     alt={`${selectedProduct.title} - Photo ${activeImgIndex + 1}`}
+                    className="card-img-fade"
                     style={{
                       maxHeight: '100%',
                       maxWidth: '100%',
                       objectFit: 'contain',
-                      transition: 'opacity 0.2s ease',
                       padding: '8px',
                     }}
                   />

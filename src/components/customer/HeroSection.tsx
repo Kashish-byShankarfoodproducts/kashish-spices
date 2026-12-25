@@ -20,6 +20,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreClick, onCont
 
   return (
     <section className="hero">
+      {/* Ambient floating gold spice embers */}
+      <div className="hero-embers" aria-hidden="true">
+        <span className="hero-ember ember-1" />
+        <span className="hero-ember ember-2" />
+        <span className="hero-ember ember-3" />
+        <span className="hero-ember ember-4" />
+        <span className="hero-ember ember-5" />
+        <span className="hero-ember ember-6" />
+      </div>
+
       <div className="container">
         <div className="hero-content">
           <h2 className="hero-subtitle hero-anim-1">{siteConfig.heroSubtitle}</h2>
@@ -56,6 +66,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreClick, onCont
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Subtle Scroll Cue */}
+      <div className="hero-scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i className="fa-solid fa-chevron-down"></i>
       </div>
     </section>
   );

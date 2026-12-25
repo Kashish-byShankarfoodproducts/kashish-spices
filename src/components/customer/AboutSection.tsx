@@ -23,22 +23,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
       <div className="container">
         <div className="about-grid">
           {/* Left: Royal Heritage Visual Emblem with Spice Flatlay Blend */}
-          <Reveal>
+          <Reveal variant="left">
+            <div className="about-heritage-card">
             <div
-              style={{
-                position: 'relative',
-                background:
-                  'linear-gradient(135deg, rgba(140, 20, 20, 0.9) 0%, rgba(74, 14, 14, 0.94) 100%), url("/images/spice-bg.jpg") center / cover no-repeat',
-                borderRadius: '22px',
-                padding: 'clamp(28px, 4vw, 44px) 28px',
-                textAlign: 'center',
-                border: '2px solid rgba(212, 160, 23, 0.85)',
-                boxShadow: 'var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
-                color: 'white',
-                overflow: 'hidden',
-              }}
-            >
-            <div
+              className="about-emblem-ring"
               style={{
                 width: '130px',
                 height: '130px',
@@ -97,7 +85,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
           </Reveal>
 
           {/* Right: Story Text */}
-          <Reveal delayMs={120}>
+          <Reveal variant="right" delayMs={120}>
             <div>
               <div className="ornament">
                 <i className="fa-solid fa-star ornament-icon"></i>
@@ -125,16 +113,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
 
               {/* Features Row */}
               <div className="about-features-grid">
-                <div
-                  className="glass-surface"
-                  style={{
-                    display: 'flex',
-                    gap: '14px',
-                    alignItems: 'flex-start',
-                    padding: '14px',
-                    borderRadius: '14px',
-                  }}
-                >
+                <div className="glass-surface about-feature-card">
                   <div
                     style={{
                       width: '42px',
@@ -161,16 +140,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
                   </div>
                 </div>
 
-                <div
-                  className="glass-surface"
-                  style={{
-                    display: 'flex',
-                    gap: '14px',
-                    alignItems: 'flex-start',
-                    padding: '14px',
-                    borderRadius: '14px',
-                  }}
-                >
+                <div className="glass-surface about-feature-card">
                   <div
                     style={{
                       width: '42px',

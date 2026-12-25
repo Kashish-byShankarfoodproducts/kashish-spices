@@ -40,7 +40,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onExploreFullC
         {/* Products Grid */}
         <div className="products-grid">
           {featuredList.map((product, idx) => (
-            <Reveal key={product.id} delayMs={Math.min(idx * 60, 360)}>
+            <Reveal key={product.id} variant="scale" delayMs={Math.min(idx * 75, 420)}>
               <SpiceCard product={product} />
             </Reveal>
           ))}
