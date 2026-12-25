@@ -2,7 +2,7 @@
  * ==============================================================================
  * KASHISH BY SHANKAR FOOD PRODUCTS - Scroll Reveal Wrapper
  * ==============================================================================
- * Lightweight IntersectionObserver-based reveal animation with directional variants.
+ * Snappy, zero-delay IntersectionObserver-based reveal animation.
  */
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -17,7 +17,6 @@ interface RevealProps {
 
 export const Reveal: React.FC<RevealProps> = ({
   children,
-  delayMs = 0,
   variant = 'up',
   className = '',
   style,
@@ -43,7 +42,7 @@ export const Reveal: React.FC<RevealProps> = ({
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
 
     observer.observe(el);
@@ -54,10 +53,7 @@ export const Reveal: React.FC<RevealProps> = ({
     <div
       ref={ref}
       className={`scroll-reveal reveal-${variant} ${visible ? 'is-visible' : ''} ${className}`.trim()}
-      style={{
-        transitionDelay: delayMs ? `${delayMs}ms` : undefined,
-        ...style,
-      }}
+      style={style}
     >
       {children}
     </div>

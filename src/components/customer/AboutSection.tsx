@@ -101,7 +101,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
                 style={{
                   fontFamily: 'var(--font-heading)',
                   fontSize: 'clamp(1.65rem, 3vw, 2.15rem)',
-                  color: 'var(--maroon)',
+                  color: 'var(--gold-light)',
                   lineHeight: 1.28,
                   marginBottom: '16px',
                 }}

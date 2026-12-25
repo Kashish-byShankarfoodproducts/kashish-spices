@@ -2,12 +2,12 @@
  * ==============================================================================
  * KASHISH BY SHANKAR FOOD PRODUCTS - SpiceCard Component
  * ==============================================================================
- * Frosted glass 3D layered spice card (no cursor lighting effect) with smooth
- * perspective tilt, slide-up Quick View glass dock, and multi-image switcher.
+ * Full frosted glassmorphism spice card (no hover effect) with inner frosted
+ * glass details panel, glass pack chips, and multi-image interactive switcher.
  * ==============================================================================
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { MasalaProduct } from '../../types';
 import { VegBadge } from './VegBadge';
 import { PackagePlaceholder } from './PackagePlaceholder';
@@ -19,7 +19,6 @@ interface SpiceCardProps {
 
 export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
   const { openProductModal } = useProducts();
-  const cardRef = useRef<HTMLDivElement>(null);
 
   // Normalize images array (multiple images support)
   const images: string[] =
@@ -37,28 +36,6 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
       ? Math.min(...product.weights.map((w) => w.price))
       : null;
 
-  // Subtle 3D perspective tilt (without any cursor lighting effect)
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-
-    const rotY = ((px - 0.5) * 7.5).toFixed(2);
-    const rotX = ((0.5 - py) * 6.5).toFixed(2);
-
-    el.style.setProperty('--rx', `${rotX}deg`);
-    el.style.setProperty('--ry', `${rotY}deg`);
-  };
-
-  const handleMouseLeave = () => {
-    const el = cardRef.current;
-    if (!el) return;
-    el.style.setProperty('--rx', '0deg');
-    el.style.setProperty('--ry', '0deg');
-  };
-
   const handleManualPrev = (e: React.MouseEvent) => {
     e.stopPropagation();
     setCurrentImgIndex((prev) => (prev - 1 + images.length) % images.length);
@@ -71,11 +48,8 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
 
   return (
     <div
-      ref={cardRef}
       className="product-card"
       onClick={() => openProductModal(product)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
     >
       {/* 1. Top Badges Overlay */}
       {product.badge && (
@@ -114,7 +88,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
               </div>
             )}
 
-            {/* Manual Arrows */}
+            {/* Manual Arrows (always accessible on touch & desktop) */}
             {images.length > 1 && (
               <>
                 <button
@@ -159,45 +133,36 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
             dietaryType={product.dietaryType}
           />
         )}
-
-        {/* Slide-Up Frosted Quick View Dock */}
-        <div className="card-quickview-dock" aria-hidden="true">
-          <span>
-            <i className="fa-regular fa-eye"></i> Quick View
-          </span>
-          <span className="dock-packs">
-            {product.weights.length} {product.weights.length === 1 ? 'Pack' : 'Packs'}{' '}
-            <i className="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
       </div>
 
-      {/* 4. Frosted Glass Content Body */}
+      {/* 4. Inner Frosted Glass Details Panel */}
       <div className="product-card-body">
-        <div className="card-meta-row">
-          <span className="product-category-text">
-            {product.category.replace('-', ' ')}
-          </span>
-          {lowestPrice !== null && (
-            <span className="price-indicator">From ₹{lowestPrice}</span>
-          )}
-        </div>
-
-        <h3>{product.title}</h3>
-
-        {product.hindiTitle && (
-          <div className="product-hindi-name">{product.hindiTitle}</div>
-        )}
-
-        <p className="product-description-snippet">{product.description}</p>
-
-        {/* 5. Pack Sizes */}
-        <div className="product-weights-chips">
-          {product.weights.map((w, idx) => (
-            <span key={idx} className="weight-chip">
-              {w.weight}
+        <div className="card-details-glass">
+          <div className="card-meta-row">
+            <span className="product-category-text">
+              {product.category.replace('-', ' ')}
             </span>
-          ))}
+            {lowestPrice !== null && (
+              <span className="price-indicator">From ₹{lowestPrice}</span>
+            )}
+          </div>
+
+          <h3>{product.title}</h3>
+
+          {product.hindiTitle && (
+            <div className="product-hindi-name">{product.hindiTitle}</div>
+          )}
+
+          <p className="product-description-snippet">{product.description}</p>
+
+          {/* 5. Pack Sizes */}
+          <div className="product-weights-chips">
+            {product.weights.map((w, idx) => (
+              <span key={idx} className="weight-chip">
+                {w.weight}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>

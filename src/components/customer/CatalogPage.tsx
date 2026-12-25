@@ -247,13 +247,13 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
             Showing{' '}
             <span
               style={{
-                color: 'var(--maroon)',
+                color: 'var(--gold-light)',
                 fontWeight: 800,
                 fontSize: '1.1rem',
-                padding: '2px 8px',
-                background: 'rgba(212, 160, 23, 0.15)',
-                borderRadius: '6px',
-                border: '1px solid rgba(212, 160, 23, 0.4)',
+                padding: '2px 10px',
+                background: 'rgba(212, 160, 23, 0.16)',
+                borderRadius: '8px',
+                border: '1px solid rgba(245, 215, 110, 0.45)',
               }}
             >
               {filteredProducts.length}

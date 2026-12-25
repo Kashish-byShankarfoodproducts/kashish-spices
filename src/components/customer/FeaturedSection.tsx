@@ -39,18 +39,18 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onExploreFullC
 
         {/* Products Grid */}
         <div className="products-grid">
-          {featuredList.map((product, idx) => (
-            <Reveal key={product.id} variant="scale" delayMs={Math.min(idx * 75, 420)}>
+          {featuredList.map((product) => (
+            <Reveal key={product.id} variant="scale">
               <SpiceCard product={product} />
             </Reveal>
           ))}
         </div>
 
         {/* Explore Full Catalog Button */}
-        <Reveal delayMs={120}>
+        <Reveal>
           <div className="text-center" style={{ marginTop: 'var(--space-2xl)' }}>
             <button
-              className="btn btn-glass-maroon"
+              className="btn btn-outline"
               onClick={onExploreFullClick}
               style={{ padding: '13px 34px' }}
             >

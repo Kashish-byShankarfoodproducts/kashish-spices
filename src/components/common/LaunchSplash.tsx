@@ -2,7 +2,8 @@
  * ==============================================================================
  * KASHISH BY SHANKAR FOOD PRODUCTS - Website Launch Curtain Intro
  * ==============================================================================
- * Brief, non-blocking luxury brand launch animation on first entry.
+ * Instant, non-blocking luxury brand reveal (pointer-events: none) so users
+ * never experience any input delay.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -28,11 +29,11 @@ export const LaunchSplash: React.FC = () => {
       } catch {
         /* ignore */
       }
-    }, 950);
+    }, 450);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
-    }, 1500);
+    }, 850);
 
     return () => {
       clearTimeout(exitTimer);
@@ -45,8 +46,8 @@ export const LaunchSplash: React.FC = () => {
   return (
     <div
       className={`launch-splash ${phase === 'exit' ? 'is-exiting' : ''}`}
-      onClick={() => setPhase('exit')}
       role="presentation"
+      aria-hidden="true"
     >
       <div className="launch-splash-inner">
         <div className="launch-crest-wrap">
@@ -66,7 +67,6 @@ export const LaunchSplash: React.FC = () => {
         <div className="launch-brand-title">{siteConfig.heroBrand || 'KASHISH'}</div>
         <div className="launch-brand-sub">BY {siteConfig.companyName.toUpperCase()}</div>
         <div className="launch-gold-line" />
-        <div className="launch-tagline">{siteConfig.tagline}</div>
       </div>
     </div>
   );

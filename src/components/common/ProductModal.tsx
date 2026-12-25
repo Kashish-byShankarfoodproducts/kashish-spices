@@ -98,39 +98,11 @@ export const ProductModal: React.FC = () => {
 
         <div className="modal-grid">
           {/* Left Column: Image Slider / Thumbnails / Pouch */}
-          <div
-            className="modal-image-col"
-            style={{
-              background: 'linear-gradient(135deg, rgba(254, 250, 242, 0.95) 0%, rgba(245, 238, 224, 0.85) 100%)',
-              borderRadius: 'var(--radius-lg)',
-              padding: '18px',
-              minHeight: '280px',
-              border: '1.5px solid rgba(212, 160, 23, 0.3)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              position: 'relative',
-            }}
-          >
+          <div className="modal-image-col">
             {images.length > 0 ? (
               <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 {/* Main Large Image Container */}
-                <div
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: '310px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderRadius: '12px',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(212, 160, 23, 0.25)',
-                    boxShadow: 'var(--shadow-sm)',
-                    overflow: 'hidden',
-                  }}
-                >
+                <div className="modal-img-stage">
                   <img
                     key={activeImgIndex}
                     src={images[activeImgIndex]}
@@ -178,28 +150,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Previous photo"
-                      style={{
-                        position: 'absolute',
-                        left: '10px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        width: '34px',
-                        height: '34px',
-                        borderRadius: '50%',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        color: 'var(--maroon)',
-                        border: '1.5px solid var(--gold)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        fontSize: '0.9rem',
-                        boxShadow: '0 3px 8px rgba(0,0,0,0.2)',
-                        transition: 'transform 0.15s, background 0.15s',
-                        zIndex: 3,
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(-50%) scale(1)')}
+                      className="modal-arrow-btn left"
                     >
                       <i className="fa-solid fa-chevron-left"></i>
                     </button>
@@ -211,28 +162,7 @@ export const ProductModal: React.FC = () => {
                       type="button"
                       onClick={handleNext}
                       aria-label="Next photo"
-                      style={{
-                        position: 'absolute',
-                        right: '10px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        width: '34px',
-                        height: '34px',
-                        borderRadius: '50%',
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        color: 'var(--maroon)',
-                        border: '1.5px solid var(--gold)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                        fontSize: '0.9rem',
-                        boxShadow: '0 3px 8px rgba(0,0,0,0.2)',
-                        transition: 'transform 0.15s, background 0.15s',
-                        zIndex: 3,
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(-50%) scale(1)')}
+                      className="modal-arrow-btn right"
                     >
                       <i className="fa-solid fa-chevron-right"></i>
                     </button>
@@ -301,33 +231,35 @@ export const ProductModal: React.FC = () => {
             )}
           </div>
 
-          {/* Right Column: Information & Prices */}
+          {/* Right Column: Information & Prices (Frosted Glass Details) */}
           <div className="modal-info-col">
-            {/* Category & Veg Badge */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-              <span className="product-category-text" style={{ fontSize: '0.82rem' }}>
-                {selectedProduct.category.replace('-', ' ')}
-              </span>
-              <VegBadge type={selectedProduct.dietaryType} showText={true} />
+            <div className="modal-details-glass">
+              {/* Category & Veg Badge */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
+                <span className="product-category-text" style={{ fontSize: '0.78rem' }}>
+                  {selectedProduct.category.replace('-', ' ')}
+                </span>
+                <VegBadge type={selectedProduct.dietaryType} showText={true} />
+              </div>
+
+              {/* Title & Hindi Title */}
+              <h2>{selectedProduct.title}</h2>
+              {selectedProduct.hindiTitle && (
+                <p style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '1.02rem', marginBottom: '10px' }}>
+                  "{selectedProduct.hindiTitle}"
+                </p>
+              )}
+
+              {/* Description */}
+              <p style={{ fontSize: '0.92rem', color: 'var(--gray-500)', lineHeight: 1.65, marginBottom: '0' }}>
+                {selectedProduct.description}
+              </p>
             </div>
 
-            {/* Title & Hindi Title */}
-            <h2>{selectedProduct.title}</h2>
-            {selectedProduct.hindiTitle && (
-              <p style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '1.05rem', marginBottom: '12px' }}>
-                "{selectedProduct.hindiTitle}"
-              </p>
-            )}
-
-            {/* Description */}
-            <p style={{ fontSize: '0.92rem', color: 'var(--gray-500)', lineHeight: 1.6, marginBottom: '18px' }}>
-              {selectedProduct.description}
-            </p>
-
-            {/* Pack Sizes & MRP Pricing Table */}
-            <div style={{ marginBottom: '24px' }}>
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--gray-700)', marginBottom: '8px' }}>
-                Available Pack Sizes & MRP
+            {/* Pack Sizes & MRP Pricing Table (Frosted Glass) */}
+            <div className="modal-table-glass">
+              <h4 style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--gold-light)', marginBottom: '8px' }}>
+                Available Pack Sizes &amp; MRP
               </h4>
               <table className="prices-table">
                 <thead>
@@ -341,7 +273,7 @@ export const ProductModal: React.FC = () => {
                     selectedProduct.weights.map((w, idx) => (
                       <tr key={idx}>
                         <td style={{ fontWeight: 600 }}>{w.weight} Pack</td>
-                        <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--maroon)' }}>
+                        <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--gold-light)' }}>
                           ₹{w.price}
                         </td>
                       </tr>
@@ -364,7 +296,7 @@ export const ProductModal: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
-                style={{ flex: 1, minWidth: '180px' }}
+                style={{ flex: 1, minWidth: '160px' }}
               >
                 <i className="fa-brands fa-whatsapp" style={{ fontSize: '1.2rem' }}></i>
                 <span>Order on WhatsApp</span>

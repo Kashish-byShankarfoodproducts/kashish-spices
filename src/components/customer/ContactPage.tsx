@@ -298,7 +298,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     Address
                   </h4>
                   <p style={{ fontSize: '0.88rem', color: 'var(--gray-500)', lineHeight: 1.5 }}>
-                    <strong style={{ color: 'var(--maroon)' }}>{siteConfig.companyName}</strong>
+                    <strong style={{ color: 'var(--gold-light)' }}>{siteConfig.companyName}</strong>
                     <br />
                     {siteConfig.address}
                   </p>
@@ -333,7 +333,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     href={`mailto:${siteConfig.email}`}
                     style={{
                       fontSize: '0.88rem',
-                      color: 'var(--maroon)',
+                      color: 'var(--gold-light)',
                       fontWeight: 600,
                       wordBreak: 'break-all',
                       display: 'block',
@@ -372,10 +372,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     Call Us
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.9rem' }}>
-                    <a href={`tel:${siteConfig.primaryPhone}`} style={{ color: 'var(--maroon)', fontWeight: 700 }}>
+                    <a href={`tel:${siteConfig.primaryPhone}`} style={{ color: 'var(--gold-light)', fontWeight: 700 }}>
                       {siteConfig.primaryPhone}
                     </a>
-                    <a href={`tel:${siteConfig.secondaryPhone}`} style={{ color: 'var(--gray-600)', fontWeight: 600 }}>
+                    <a href={`tel:${siteConfig.secondaryPhone}`} style={{ color: 'var(--gray-500)', fontWeight: 600 }}>
                       {siteConfig.secondaryPhone}
                     </a>
                   </div>
@@ -441,8 +441,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
             <Reveal variant="right" delayMs={120}>
               <div className="glass-surface contact-form-card">
               <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-                <span className="subtitle">Send a Message</span>
-                <h2 style={{ fontFamily: 'var(--font-heading)', color: 'var(--maroon)', fontSize: '1.75rem', marginTop: '4px' }}>
+                <span className="subtitle" style={{ color: 'var(--gold)' }}>Send a Message</span>
+                <h2 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold-light)', fontSize: '1.75rem', marginTop: '4px' }}>
                   Trade & Customer Inquiry Form
                 </h2>
               </div>
@@ -550,10 +550,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                       flexDirection: 'column',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      background: 'rgba(247, 243, 233, 0.6)',
+                      background: 'rgba(255, 255, 255, 0.05)',
                       padding: '16px 12px 10px 12px',
                       borderRadius: '12px',
-                      border: '1px dashed rgba(212, 160, 23, 0.45)',
+                      border: '1px dashed rgba(245, 215, 110, 0.4)',
                     }}
                   >
                     <div ref={captchaContainerRef} style={{ minHeight: '78px', display: 'flex', justifyContent: 'center' }}></div>
