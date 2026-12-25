@@ -11,6 +11,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useProducts } from '../../context/ProductContext';
+import { Reveal } from '../common/Reveal';
 import { buildWhatsAppUrl } from '../../utils/links';
 
 // TypeScript declaration for window.hcaptcha
@@ -273,8 +274,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                 LEFT SIDE: 4 Detail Cards Stacked Vertically
                 ========================================================= */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              {/* Card 1: Address */}
-              <div className="glass-surface contact-info-card">
+              <Reveal variant="left" delayMs={0}>
+                {/* Card 1: Address */}
+                <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -301,10 +303,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     {siteConfig.address}
                   </p>
                 </div>
-              </div>
+                </div>
+              </Reveal>
 
-              {/* Card 2: Email Us */}
-              <div className="glass-surface contact-info-card">
+              <Reveal variant="left" delayMs={80}>
+                {/* Card 2: Email Us */}
+                <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -341,10 +345,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     Response within 24 business hours
                   </p>
                 </div>
-              </div>
+                </div>
+              </Reveal>
 
-              {/* Card 3: Call Us */}
-              <div className="glass-surface contact-info-card">
+              <Reveal variant="left" delayMs={160}>
+                {/* Card 3: Call Us */}
+                <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -374,10 +380,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     </a>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
 
-              {/* Card 4: WhatsApp */}
-              <div className="glass-surface contact-info-card">
+              <Reveal variant="left" delayMs={240}>
+                {/* Card 4: WhatsApp */}
+                <div className="glass-surface contact-info-card">
                 <div
                   style={{
                     width: '48px',
@@ -423,13 +431,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                     <i className="fa-solid fa-arrow-right"></i>
                   </a>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             </div>
 
             {/* =========================================================
                 RIGHT SIDE: Fill-up Form (Trade & Customer Inquiry Form)
                 ========================================================= */}
-            <div className="glass-surface contact-form-card">
+            <Reveal variant="right" delayMs={120}>
+              <div className="glass-surface contact-form-card">
               <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                 <span className="subtitle">Send a Message</span>
                 <h2 style={{ fontFamily: 'var(--font-heading)', color: 'var(--maroon)', fontSize: '1.75rem', marginTop: '4px' }}>
@@ -570,7 +580,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
                   )}
                 </button>
               </form>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

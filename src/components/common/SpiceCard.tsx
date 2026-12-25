@@ -2,8 +2,8 @@
  * ==============================================================================
  * KASHISH BY SHANKAR FOOD PRODUCTS - SpiceCard Component
  * ==============================================================================
- * Layered 3D glass spice card with spring perspective tilt, frosted glass glare,
- * slide-up Quick View glass dock, and multi-image interactive switcher.
+ * Frosted glass 3D layered spice card (no cursor lighting effect) with smooth
+ * perspective tilt, slide-up Quick View glass dock, and multi-image switcher.
  * ==============================================================================
  */
 
@@ -37,7 +37,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
       ? Math.min(...product.weights.map((w) => w.price))
       : null;
 
-  // Smooth 3D spring tilt & satin glass glare coordinates
+  // Subtle 3D perspective tilt (without any cursor lighting effect)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
     if (!el) return;
@@ -45,13 +45,11 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
 
-    const rotY = ((px - 0.5) * 9).toFixed(2);
-    const rotX = ((0.5 - py) * 8).toFixed(2);
+    const rotY = ((px - 0.5) * 7.5).toFixed(2);
+    const rotX = ((0.5 - py) * 6.5).toFixed(2);
 
     el.style.setProperty('--rx', `${rotX}deg`);
     el.style.setProperty('--ry', `${rotY}deg`);
-    el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
-    el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
   };
 
   const handleMouseLeave = () => {
@@ -59,8 +57,6 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
     if (!el) return;
     el.style.setProperty('--rx', '0deg');
     el.style.setProperty('--ry', '0deg');
-    el.style.setProperty('--gx', '50%');
-    el.style.setProperty('--gy', '20%');
   };
 
   const handleManualPrev = (e: React.MouseEvent) => {
@@ -81,9 +77,6 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Frosted Satin Glass Glare Overlay */}
-      <div className="card-glass-glare" aria-hidden="true" />
-
       {/* 1. Top Badges Overlay */}
       {product.badge && (
         <div className={`product-badge-overlay ${product.badge.toLowerCase().includes('top') ? 'gold' : ''}`}>
@@ -96,7 +89,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
         <VegBadge type={product.dietaryType} showText={false} />
       </div>
 
-      {/* 3. Image Stage */}
+      {/* 3. Frosted Glass Image Stage */}
       <div className="product-card-top">
         {images.length > 0 ? (
           <>
@@ -179,7 +172,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
         </div>
       </div>
 
-      {/* 4. Card Content Body */}
+      {/* 4. Frosted Glass Content Body */}
       <div className="product-card-body">
         <div className="card-meta-row">
           <span className="product-category-text">

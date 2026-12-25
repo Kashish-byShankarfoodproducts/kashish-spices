@@ -177,28 +177,31 @@ input, textarea, select {
   position: relative;
 }
 
-/* Section A: Rich Warm Parchment with subtle left spice flatlay */
+/* Section A: Rich Warm Parchment with ambient spice blobs for deep glassmorphism */
 .bg-cream {
-  background-color: #F4ECE0;
+  background-color: #F3EAD9;
   background-image: 
-    radial-gradient(circle at 85% 15%, rgba(212, 160, 23, 0.08) 0%, transparent 45%),
-    linear-gradient(180deg, rgba(253, 251, 247, 0.6) 0%, transparent 18%, transparent 82%, rgba(253, 251, 247, 0.6) 100%),
-    linear-gradient(90deg, rgba(244, 236, 224, 0.88) 0%, rgba(244, 236, 224, 0.94) 38%, rgba(244, 236, 224, 0.99) 72%, #F4ECE0 100%),
+    radial-gradient(circle at 15% 20%, rgba(212, 160, 23, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 86% 32%, rgba(165, 42, 42, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 52% 88%, rgba(255, 153, 51, 0.11) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(253, 251, 247, 0.55) 0%, transparent 16%, transparent 84%, rgba(253, 251, 247, 0.55) 100%),
+    linear-gradient(90deg, rgba(243, 234, 217, 0.84) 0%, rgba(243, 234, 217, 0.92) 38%, rgba(243, 234, 217, 0.96) 72%, #F3EAD9 100%),
     url('/images/spice-white-bg.jpg');
-  background-position: center, center, left center, left center;
-  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  background-position: center, center, center, center, left center, left center;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
   background-repeat: no-repeat;
 }
 
-/* Section B: Crisp Warm Ivory with subtle right spice flatlay */
+/* Section B: Crisp Warm Ivory with soft crimson & amber ambient depth */
 .bg-white {
-  background-color: #FDFBF7;
+  background-color: #FDF9F2;
   background-image: 
-    radial-gradient(circle at 12% 80%, rgba(139, 26, 26, 0.04) 0%, transparent 45%),
-    linear-gradient(270deg, rgba(253, 251, 247, 0.88) 0%, rgba(253, 251, 247, 0.95) 38%, rgba(253, 251, 247, 0.99) 72%, #FDFBF7 100%),
+    radial-gradient(circle at 82% 18%, rgba(212, 160, 23, 0.13) 0%, transparent 42%),
+    radial-gradient(circle at 14% 78%, rgba(139, 26, 26, 0.08) 0%, transparent 44%),
+    linear-gradient(270deg, rgba(253, 249, 242, 0.86) 0%, rgba(253, 249, 242, 0.94) 38%, rgba(253, 249, 242, 0.97) 72%, #FDF9F2 100%),
     url('/images/spice-white-bg-flipped.jpg');
-  background-position: center, right center, right center;
-  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center, center, right center, right center;
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
   background-repeat: no-repeat;
 }
 
@@ -346,15 +349,39 @@ input, textarea, select {
 }
 
 .btn-outline {
-  border: 2px solid var(--gold);
-  color: var(--gold);
-  background: transparent;
+  border: 1.5px solid rgba(245, 215, 110, 0.72);
+  color: var(--gold-light);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .btn-outline:hover {
   background: var(--gold);
   color: #1A1209;
   transform: translateY(-2px);
+}
+
+.btn-glass-maroon {
+  background: rgba(139, 26, 26, 0.08);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1.5px solid rgba(139, 26, 26, 0.45);
+  color: var(--maroon);
+  box-shadow: 0 6px 20px rgba(139, 26, 26, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.btn-glass-maroon:hover {
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+  color: #FFF0B3;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(139, 26, 26, 0.28);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-whatsapp {
@@ -1079,15 +1106,16 @@ input, textarea, select {
 .product-card {
   --rx: 0deg;
   --ry: 0deg;
-  --gx: 50%;
-  --gy: 20%;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-radius: 18px;
-  border: 1px solid rgba(212, 160, 23, 0.32);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 252, 246, 0.46) 100%);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  outline: 1px solid rgba(212, 160, 23, 0.28);
   overflow: hidden;
-  box-shadow: 0 8px 26px rgba(44, 24, 16, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 34px rgba(62, 16, 12, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.92),
+              inset 0 -1px 0 rgba(212, 160, 23, 0.14);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -1096,54 +1124,57 @@ input, textarea, select {
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease,
-              background-color 0.35s ease;
+              outline-color 0.35s ease,
+              background 0.35s ease;
   -webkit-font-smoothing: antialiased;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--maroon), var(--gold), var(--maroon));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+  pointer-events: none;
 }
 
 .product-card:hover {
   transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
-  background: rgba(255, 255, 255, 0.96);
-  border-color: rgba(212, 160, 23, 0.78);
-  box-shadow: 0 22px 46px rgba(62, 12, 12, 0.14), 0 0 0 1px rgba(212, 160, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 252, 246, 0.62) 100%);
+  outline-color: rgba(212, 160, 23, 0.72);
+  box-shadow: 0 24px 48px rgba(62, 12, 12, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
-/* Soft satin glass specular glare tracking pointer */
-.card-glass-glare {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(280px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.42), transparent 68%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.product-card:hover .card-glass-glare {
-  opacity: 1;
+.product-card:hover::before {
+  transform: scaleX(1);
 }
 
 [data-theme="dark"] .product-card {
-  background: rgba(30, 14, 14, 0.78);
-  border-color: rgba(245, 215, 110, 0.25);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(155deg, rgba(40, 18, 18, 0.64) 0%, rgba(24, 10, 10, 0.52) 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  outline-color: rgba(245, 215, 110, 0.25);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 [data-theme="dark"] .product-card:hover {
-  background: rgba(38, 16, 16, 0.9);
-  border-color: rgba(245, 215, 110, 0.7);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
-}
-
-[data-theme="dark"] .card-glass-glare {
-  background: radial-gradient(280px circle at var(--gx) var(--gy), rgba(245, 215, 110, 0.16), transparent 68%);
+  background: linear-gradient(155deg, rgba(48, 22, 22, 0.78) 0%, rgba(28, 12, 12, 0.68) 100%);
+  outline-color: rgba(245, 215, 110, 0.68);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68);
 }
 
 .product-card-top {
   position: relative;
   width: 100%;
   height: 235px;
-  background: radial-gradient(circle at 50% 42%, rgba(212, 160, 23, 0.15) 0%, rgba(139, 26, 26, 0.05) 100%);
+  background: radial-gradient(circle at 50% 42%, rgba(212, 160, 23, 0.16) 0%, rgba(139, 26, 26, 0.05) 100%);
+  border-bottom: 1px solid rgba(212, 160, 23, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1794,16 +1825,18 @@ input, textarea, select {
 }
 
 .glass-surface {
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border: 1.5px solid rgba(212, 160, 23, 0.32);
-  box-shadow: 0 8px 28px rgba(88, 11, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 252, 246, 0.44) 100%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  outline: 1px solid rgba(212, 160, 23, 0.28);
+  box-shadow: 0 10px 30px rgba(88, 11, 11, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 [data-theme="dark"] .glass-surface {
-  background: rgba(30, 14, 14, 0.74);
-  border-color: rgba(245, 215, 110, 0.25);
+  background: linear-gradient(155deg, rgba(38, 16, 16, 0.66) 0%, rgba(22, 10, 10, 0.52) 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  outline-color: rgba(245, 215, 110, 0.26);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -2018,37 +2051,296 @@ input, textarea, select {
   font-weight: 500;
 }
 
-/* ---------- Floating WhatsApp Pulse ---------- */
-.whatsapp-float-btn {
+/* ---------- Website Launch Intro Curtain ---------- */
+.launch-splash {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #25D366;
-  color: white;
+  inset: 0;
+  z-index: 3000;
+  background: radial-gradient(circle at 50% 42%, rgba(92, 12, 14, 0.96) 0%, rgba(28, 5, 5, 0.98) 65%, #120303 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
-  z-index: 900;
-  transition: transform 0.2s ease;
+  padding: 24px;
+  cursor: pointer;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.whatsapp-float-btn::before {
+.launch-splash.is-exiting {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.launch-splash-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.launch-crest-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  animation: scaleUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.launch-crest-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(245, 215, 110, 0.72);
+  animation: orbitSpin 8s linear infinite;
+}
+
+.launch-crest-core {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 0 36px rgba(212, 160, 23, 0.5);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: var(--maroon);
+}
+
+.launch-crest-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.16);
+}
+
+.launch-brand-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.launch-brand-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: var(--gold-light);
+  margin-top: 2px;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.launch-gold-line {
+  height: 2px;
+  width: 140px;
+  margin: 14px 0 10px 0;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  animation: lineExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.launch-tagline {
+  font-size: 0.92rem;
+  color: rgba(250, 246, 239, 0.85);
+  letter-spacing: 1px;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+/* ---------- Floating Frosted Glass Action Dock ---------- */
+.floating-glass-dock {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.float-glass-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(34, 8, 8, 0.68);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(245, 215, 110, 0.55);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.float-top-btn {
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+}
+
+.float-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.float-glass-btn:hover {
+  transform: translateY(-3px);
+  background: var(--gold);
+  color: #1A1209;
+}
+
+.float-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(42, 8, 8, 0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(245, 215, 110, 0.52);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+}
+
+.float-glass-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(68, 12, 14, 0.88);
+  border-color: var(--gold-light);
+}
+
+.whatsapp-float-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 15px;
+  border-radius: var(--radius-full);
+  background: rgba(18, 42, 26, 0.76);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(72, 235, 132, 0.52);
+  color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(14, 62, 32, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.whatsapp-float-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(22, 104, 52, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.whatsapp-glass-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #E8FFF0;
+}
+
+.whatsapp-icon-circle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #28E06B, #1EBE5D);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+}
+
+.whatsapp-icon-circle::before {
   content: '';
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.55);
+  border: 2px solid rgba(72, 235, 132, 0.6);
   animation: whatsappPulse 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   pointer-events: none;
 }
 
-.whatsapp-float-btn:hover {
-  transform: scale(1.08);
+@media (max-width: 600px) {
+  .whatsapp-float-btn {
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .whatsapp-glass-label,
+  .float-glass-pill {
+    display: none;
+  }
+  .whatsapp-icon-circle {
+    width: 52px;
+    height: 52px;
+    font-size: 1.75rem;
+  }
+}
+
+.footer-fssai-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 215, 110, 0.45);
+  border-radius: var(--radius-full);
+  color: var(--gold-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.footer-social-glass {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 215, 110, 0.38);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-social-glass:hover {
+  transform: translateY(-3px);
+  background: var(--gold);
+  color: #1A1209;
+  border-color: var(--gold-light);
+}
+
+.footer-social-glass.whatsapp:hover {
+  background: #25D366;
+  color: #FFFFFF;
+  border-color: #25D366;
 }
 
 /* ---------- Footer ---------- */
@@ -2236,29 +2528,52 @@ input, textarea, select {
 /* ---------- Scroll Reveal & Page Transitions ---------- */
 .scroll-reveal {
   opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.3, 1), transform 0.7s cubic-bezier(0.22, 1, 0.3, 1);
-  will-change: opacity, transform;
+  filter: blur(5px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.3, 1),
+              filter 0.75s cubic-bezier(0.22, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 
 .scroll-reveal.reveal-up {
-  transform: translateY(26px);
+  transform: translateY(28px);
 }
 
 .scroll-reveal.reveal-scale {
-  transform: translateY(18px) scale(0.96);
+  transform: translateY(20px) scale(0.95);
 }
 
 .scroll-reveal.reveal-left {
-  transform: translateX(-28px);
+  transform: translateX(-30px);
 }
 
 .scroll-reveal.reveal-right {
-  transform: translateX(28px);
+  transform: translateX(30px);
 }
 
 .scroll-reveal.is-visible {
   opacity: 1;
+  filter: blur(0);
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-reveal .divider::before,
+.scroll-reveal .divider::after {
+  transform: scaleX(0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.scroll-reveal .divider::before {
+  transform-origin: right;
+}
+
+.scroll-reveal .divider::after {
+  transform-origin: left;
+}
+
+.scroll-reveal.is-visible .divider::before,
+.scroll-reveal.is-visible .divider::after {
+  transform: scaleX(1);
 }
 
 .page-transition {
@@ -2339,13 +2654,26 @@ input, textarea, select {
   to { transform: translateX(-50%); }
 }
 
+@keyframes lineExpand {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
 @keyframes cardStaggerIn {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    filter: blur(4px);
+    transform: translateY(20px) scale(0.97);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0) scale(1);
   }
 }
@@ -2399,16 +2727,18 @@ input, textarea, select {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
   }
   .btn-primary::after,
-  .whatsapp-float-btn::before,
+  .whatsapp-icon-circle::before,
   .hero::before,
   .hero-ember,
   .about-emblem-ring,
   .about-orbital-ring,
   .hero-mini-card,
-  .hero-marquee-track {
+  .hero-marquee-track,
+  .launch-crest-ring {
     animation: none !important;
   }
 }

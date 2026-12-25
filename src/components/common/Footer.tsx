@@ -71,23 +71,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               {siteConfig.shortBrand}
             </h3>
             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '16px' }}>
-              {siteConfig.taglineHindi}. Bringing authentic Indian flavors to your kitchen since{' '}
-              {siteConfig.sinceYear}. Handpicked, pure, and aromatic spices for your culinary journey.
+              {siteConfig.taglineHindi?.trim() ? `${siteConfig.taglineHindi}. ` : ''}
+              Bringing authentic Indian flavors to your kitchen since {siteConfig.sinceYear}. Handpicked, pure, and aromatic spices for your culinary journey.
             </p>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '6px 12px',
-                background: 'rgba(212, 160, 23, 0.15)',
-                border: '1px solid var(--gold)',
-                borderRadius: '6px',
-                color: 'var(--gold-light)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-              }}
-            >
+            <div className="footer-fssai-glass">
               <i className="fa-solid fa-shield-halved"></i>
               <span>FSSAI: {siteConfig.fssaiNumber}</span>
             </div>
@@ -224,16 +211,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Footer Bottom Bar */}
         <div className="footer-bottom">
           <p>&copy; {siteConfig.sinceYear} {siteConfig.companyName}. All Rights Reserved.</p>
-          <div style={{ display: 'flex', gap: '16px', fontSize: '1.2rem', color: 'var(--gold)' }}>
+          <div style={{ display: 'flex', gap: '12px' }}>
             {facebookHref && (
               <a
                 href={facebookHref}
                 target="_blank"
                 rel="noreferrer"
+                className="footer-social-glass"
                 title="Facebook"
                 aria-label="Facebook"
               >
-                <i className="fa-brands fa-facebook"></i>
+                <i className="fa-brands fa-facebook-f"></i>
               </a>
             )}
             {instagramHref && (
@@ -241,6 +229,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href={instagramHref}
                 target="_blank"
                 rel="noreferrer"
+                className="footer-social-glass"
                 title="Instagram"
                 aria-label="Instagram"
               >
@@ -252,6 +241,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
+                className="footer-social-glass whatsapp"
                 title="WhatsApp"
                 aria-label="WhatsApp"
               >

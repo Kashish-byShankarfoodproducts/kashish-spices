@@ -17,6 +17,8 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { ProductModal } from './components/common/ProductModal';
+import { LaunchSplash } from './components/common/LaunchSplash';
+import { FloatingDock } from './components/common/FloatingDock';
 import { HeroSection } from './components/customer/HeroSection';
 import { AboutSection } from './components/customer/AboutSection';
 import { FeaturedSection } from './components/customer/FeaturedSection';
@@ -28,7 +30,6 @@ import { AdminLogin } from './components/admin/AdminLogin';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { useAuth } from './context/AuthContext';
 import { useProducts } from './context/ProductContext';
-import { buildWhatsAppUrl } from './utils/links';
 
 type AppView = 'home' | 'catalog' | 'contact' | 'admin';
 
@@ -53,11 +54,6 @@ export const App: React.FC = () => {
     typeof window !== 'undefined' ? getViewFromPath(window.location.pathname) : 'home'
   );
   const { isAuthenticated } = useAuth();
-  const { siteConfig } = useProducts();
-  const floatingWhatsAppUrl = buildWhatsAppUrl(
-    siteConfig.whatsappNumber,
-    `Hello ${siteConfig.companyName}, I want to know more about ${siteConfig.shortBrand}`
-  );
 
   useEffect(() => {
     const handlePopState = () => {
@@ -87,6 +83,9 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {/* 0. Website Launch Intro Curtain */}
+      <LaunchSplash />
+
       {/* 1. Global Navigation Bar */}
       <Navbar currentView={currentView} onNavigate={navigateTo} />
 
@@ -125,19 +124,8 @@ export const App: React.FC = () => {
       {/* 4. Quick View Product Modal */}
       <ProductModal />
 
-      {/* 5. Floating WhatsApp Button for Direct Orders */}
-      {floatingWhatsAppUrl && (
-        <a
-          href={floatingWhatsAppUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="whatsapp-float-btn"
-          title="Chat on WhatsApp"
-          aria-label="Order or Chat on WhatsApp"
-        >
-          <i className="fa-brands fa-whatsapp"></i>
-        </a>
-      )}
+      {/* 5. Floating Glass Action Dock (Back to Top, Bulk Inquiry & WhatsApp) */}
+      <FloatingDock currentView={currentView} onNavigate={navigateTo} />
     </div>
   );
 };

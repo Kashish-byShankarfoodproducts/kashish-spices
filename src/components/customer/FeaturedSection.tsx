@@ -50,9 +50,9 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onExploreFullC
         <Reveal delayMs={120}>
           <div className="text-center" style={{ marginTop: 'var(--space-2xl)' }}>
             <button
-              className="btn btn-outline"
+              className="btn btn-glass-maroon"
               onClick={onExploreFullClick}
-              style={{ borderColor: 'var(--maroon)', color: 'var(--maroon)', padding: '12px 32px' }}
+              style={{ padding: '13px 34px' }}
             >
               <span>Explore Full Catalog</span>
               <i className="fa-solid fa-arrow-right"></i>
