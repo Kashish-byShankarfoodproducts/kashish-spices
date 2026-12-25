@@ -68,7 +68,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
             >
               {siteConfig.shortBrand}
             </h3>
-            <p style={{ color: 'var(--cream)', fontSize: '0.92rem', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--gold-light)', fontSize: '0.92rem', marginBottom: '16px' }}>
               Pure & Authentic Indian Spices
             </p>
             <div

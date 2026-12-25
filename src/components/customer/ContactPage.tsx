@@ -250,7 +250,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
           >
             Get in Touch
           </h1>
-          <p style={{ color: 'var(--cream)', fontSize: '1rem', maxWidth: '640px', margin: '0 auto 16px auto' }}>
+          <p style={{ color: 'var(--gold-light)', fontSize: '1rem', maxWidth: '640px', margin: '0 auto 16px auto' }}>
             We'd love to hear from you. For wholesale distribution, retail queries, or bulk inquiries.
           </p>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem' }}>

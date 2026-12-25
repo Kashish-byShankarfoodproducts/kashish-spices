@@ -107,7 +107,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
 
           <p
             style={{
-              color: 'var(--cream)',
+              color: 'var(--gold-light)',
               fontSize: '1rem',
               maxWidth: '680px',
               margin: '0 auto 18px auto',
