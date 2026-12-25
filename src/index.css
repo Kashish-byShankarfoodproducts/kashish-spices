@@ -782,7 +782,7 @@ input, textarea, select {
 .hero-tagline {
   font-size: clamp(1.04rem, 2vw, 1.28rem);
   font-weight: 400;
-  color: var(--cream);
+  color: #FAF6EF;
   margin: 0 auto 6px auto;
   max-width: 580px;
 }
@@ -988,8 +988,7 @@ input, textarea, select {
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  outline: 1px solid rgba(212, 160, 23, 0.34);
+  border: 1px solid rgba(212, 160, 23, 0.42);
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(62, 16, 12, 0.08),
               inset 0 1px 0 rgba(255, 255, 255, 0.94),
@@ -999,13 +998,75 @@ input, textarea, select {
   position: relative;
   cursor: pointer;
   -webkit-font-smoothing: antialiased;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.product-card:hover {
+  border-color: rgba(212, 160, 23, 0.78);
+  box-shadow: 0 14px 36px rgba(62, 16, 12, 0.12),
+              0 0 22px rgba(212, 160, 23, 0.24),
+              inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 [data-theme="dark"] .product-card {
-  background: linear-gradient(155deg, rgba(42, 18, 18, 0.62) 0%, rgba(24, 10, 10, 0.48) 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-  outline-color: rgba(245, 215, 110, 0.28);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: linear-gradient(155deg, rgba(42, 18, 18, 0.68) 0%, rgba(24, 10, 10, 0.56) 100%);
+  border: 1px solid rgba(245, 215, 110, 0.26);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: rgba(245, 215, 110, 0.62);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55),
+              0 0 26px rgba(245, 215, 110, 0.22),
+              0 0 8px rgba(245, 215, 110, 0.16),
+              inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.product-badge-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: linear-gradient(135deg, rgba(139, 26, 26, 0.92), rgba(92, 12, 14, 0.95));
+  color: #FFF0B3;
+  border: 1px solid rgba(245, 215, 110, 0.55);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.product-badge-overlay.gold {
+  background: linear-gradient(135deg, #D4A017, #F5D76E);
+  color: #2C0B0E;
+  border-color: rgba(255, 240, 179, 0.85);
+}
+
+.product-diet-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 160, 23, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .product-diet-overlay {
+  background: rgba(24, 10, 10, 0.82);
+  border-color: rgba(245, 215, 110, 0.45);
 }
 
 .product-card-top {
@@ -1055,9 +1116,9 @@ input, textarea, select {
 
 .card-photo-count {
   position: absolute;
-  top: 10px;
+  bottom: 10px;
   left: 10px;
-  background: rgba(20, 10, 6, 0.68);
+  background: rgba(20, 10, 6, 0.72);
   color: #FFFFFF;
   padding: 3px 9px;
   border-radius: 12px;
@@ -1149,8 +1210,7 @@ input, textarea, select {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 252, 246, 0.42) 100%);
   backdrop-filter: blur(16px) saturate(155%);
   -webkit-backdrop-filter: blur(16px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  outline: 1px solid rgba(212, 160, 23, 0.2);
+  border: 1px solid rgba(212, 160, 23, 0.28);
   border-radius: 14px;
   padding: 14px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(88, 11, 11, 0.04);
@@ -1160,9 +1220,9 @@ input, textarea, select {
 }
 
 [data-theme="dark"] .card-details-glass {
-  background: rgba(24, 10, 10, 0.56);
-  border-color: rgba(255, 255, 255, 0.1);
-  outline-color: rgba(245, 215, 110, 0.2);
+  background: rgba(24, 10, 10, 0.6);
+  border-color: rgba(245, 215, 110, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 .product-category-text {
@@ -1306,8 +1366,21 @@ input, textarea, select {
 }
 
 [data-theme="dark"] .tab-btn {
-  background: rgba(34, 16, 16, 0.75);
-  color: var(--cream);
+  background: rgba(34, 16, 16, 0.78);
+  color: #FAF6EF;
+  border-color: rgba(245, 215, 110, 0.28);
+}
+
+[data-theme="dark"] .tab-btn:hover {
+  background: rgba(68, 22, 22, 0.88);
+  color: #FFF0B3;
+  border-color: rgba(245, 215, 110, 0.55);
+}
+
+[data-theme="dark"] .tab-btn.active {
+  background: linear-gradient(135deg, #8B1A1A, #5C0C0E);
+  color: #FFFFFF;
+  border-color: var(--gold-light);
 }
 
 .tab-btn:hover {
@@ -1482,24 +1555,28 @@ input, textarea, select {
 
 .modal-close-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
-  color: var(--gray-600);
+  background: rgba(20, 8, 8, 0.58);
+  border: 1px solid rgba(245, 215, 110, 0.45);
+  color: #FFF0B3;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
-  z-index: 10;
+  font-size: 1rem;
+  z-index: 15;
   transition: all var(--transition-fast);
 }
 
 .modal-close-btn:hover {
   background: var(--maroon);
-  color: white;
+  color: #FFFFFF;
+  border-color: var(--gold-light);
 }
 
 .modal-grid {
@@ -1669,15 +1746,13 @@ input, textarea, select {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 252, 246, 0.44) 100%);
   backdrop-filter: blur(20px) saturate(165%);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  outline: 1px solid rgba(212, 160, 23, 0.28);
+  border: 1px solid rgba(212, 160, 23, 0.34);
   box-shadow: 0 10px 30px rgba(88, 11, 11, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 [data-theme="dark"] .glass-surface {
-  background: linear-gradient(155deg, rgba(38, 16, 16, 0.66) 0%, rgba(22, 10, 10, 0.52) 100%);
-  border-color: rgba(255, 255, 255, 0.12);
-  outline-color: rgba(245, 215, 110, 0.26);
+  background: linear-gradient(155deg, rgba(38, 16, 16, 0.72) 0%, rgba(22, 10, 10, 0.58) 100%);
+  border-color: rgba(245, 215, 110, 0.28);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -1776,9 +1851,21 @@ input, textarea, select {
 }
 
 [data-theme="dark"] .diet-pill-btn {
-  background: rgba(34, 15, 15, 0.76);
-  color: var(--cream);
+  background: rgba(34, 15, 15, 0.78);
+  color: #FAF6EF;
   border-color: rgba(245, 215, 110, 0.32);
+}
+
+[data-theme="dark"] .diet-pill-btn:hover {
+  background: rgba(68, 22, 22, 0.88);
+  color: #FFF0B3;
+  border-color: rgba(245, 215, 110, 0.58);
+}
+
+[data-theme="dark"] .diet-pill-btn.active {
+  background: linear-gradient(135deg, #8B1A1A, #5C0C0E);
+  color: #FFFFFF;
+  border-color: var(--gold-light);
 }
 
 [data-theme="dark"] .search-input,
@@ -1858,7 +1945,7 @@ input, textarea, select {
 
 .stat-label {
   font-size: 0.95rem;
-  color: var(--cream);
+  color: #FAF6EF;
   font-weight: 500;
 }
 
