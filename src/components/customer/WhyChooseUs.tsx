@@ -46,6 +46,7 @@ export const WhyChooseUs: React.FC = () => {
           {promises.map((item, idx) => (
             <Reveal key={idx} variant="scale" delayMs={idx * 100}>
               <div className="glass-surface promise-card" style={{ height: '100%' }}>
+                <span className="promise-index">0{idx + 1}</span>
                 <div className="promise-icon-badge">
                   <i className={`fa-solid ${item.icon}`}></i>
                 </div>

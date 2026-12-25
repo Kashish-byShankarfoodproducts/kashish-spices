@@ -145,10 +145,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
         </div>
       </section>
 
-      {/* 2. Main Catalog Section with Filters */}
+      {/* 2. Main Catalog Section with Frosted Glass Control Dock */}
       <section className="section bg-cream">
         <div className="container">
-          <div className="filters-bar">
+          <div className="filters-bar glass-filter-dock">
             {/* Category Tabs */}
             <div className="category-tabs">
               {categories.map((cat) => (
@@ -263,7 +263,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({ onHomeClick }) => {
 
           {/* Products Grid or Empty State */}
           {filteredProducts.length > 0 ? (
-            <div key={`${activeCategory}-${activeDietary}`} className="products-grid page-transition">
+            <div key={`${activeCategory}-${activeDietary}`} className="products-grid catalog-stagger">
               {filteredProducts.map((product) => (
                 <SpiceCard key={product.id} product={product} />
               ))}

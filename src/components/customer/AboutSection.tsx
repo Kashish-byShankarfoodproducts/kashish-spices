@@ -22,38 +22,42 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onViewBlendsClick })
     <section className="section bg-white">
       <div className="container">
         <div className="about-grid">
-          {/* Left: Royal Heritage Visual Emblem with Spice Flatlay Blend */}
+          {/* Left: Royal Heritage Visual Emblem with Rotating Orbital Ring */}
           <Reveal variant="left">
             <div className="about-heritage-card">
-            <div
-              className="about-emblem-ring"
-              style={{
-                width: '130px',
-                height: '130px',
-                borderRadius: '50%',
-                border: '3px solid var(--gold)',
-                background: siteConfig.logoUrl ? (siteConfig.logoBgColor || '#FAF8ED') : 'rgba(255,255,255,0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                margin: '0 auto 20px auto',
-                fontSize: '3rem',
-                color: 'var(--gold)',
-                padding: siteConfig.logoUrl ? '8px' : '0',
-                overflow: 'hidden',
-                boxShadow: 'var(--shadow-gold)',
-              }}
-            >
-              {siteConfig.logoUrl ? (
-                <img
-                  src={siteConfig.logoUrl}
-                  alt={siteConfig.shortBrand}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.18)' }}
-                />
-              ) : (
-                <i className="fa-solid fa-mortar-pestle"></i>
-              )}
-            </div>
+              <div className="about-emblem-wrap">
+                <div className="about-orbital-ring" aria-hidden="true" />
+                <div
+                  className="about-emblem-ring"
+                  style={{
+                    width: '130px',
+                    height: '130px',
+                    borderRadius: '50%',
+                    border: '3px solid var(--gold)',
+                    background: siteConfig.logoUrl ? (siteConfig.logoBgColor || '#FAF8ED') : 'rgba(255,255,255,0.1)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '3rem',
+                    color: 'var(--gold)',
+                    padding: siteConfig.logoUrl ? '8px' : '0',
+                    overflow: 'hidden',
+                    boxShadow: 'var(--shadow-gold)',
+                    position: 'relative',
+                    zIndex: 2,
+                  }}
+                >
+                  {siteConfig.logoUrl ? (
+                    <img
+                      src={siteConfig.logoUrl}
+                      alt={siteConfig.shortBrand}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain', transform: 'scale(1.18)' }}
+                    />
+                  ) : (
+                    <i className="fa-solid fa-mortar-pestle"></i>
+                  )}
+                </div>
+              </div>
             <h3
               style={{
                 fontFamily: 'var(--font-heading)',

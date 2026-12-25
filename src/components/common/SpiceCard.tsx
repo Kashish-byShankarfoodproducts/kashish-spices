@@ -1,21 +1,13 @@
 /**
  * ==============================================================================
- * KASHISH MASALE - SpiceCard Component
+ * KASHISH BY SHANKAR FOOD PRODUCTS - SpiceCard Component
  * ==============================================================================
- * Ye customer-facing website par har ek masala ka card render karta hai.
- * 
- * Features:
- * 1. 3D Tilt Effect: Mouse move karne par subtle royal 3D rotation hota hai.
- * 2. Multi-Image Auto-Slide on Hover: Agar product me multiple photos hain,
- *    toh card par hover karte hi photos apne aap loop me bari-bari slide hoti hain!
- * 3. Veg / Non-Veg / Both Badge: Top right corner me indicator.
- * 4. Image Upload Support: Real package photos ya royal pouch illustration.
- * 5. Weight Chips: Pack sizes (12g, 25g, 50g, 100g).
- * 6. OnClick: Card par click karne par detailed Quick View Modal khulta hai.
+ * Layered 3D glass spice card with spring perspective tilt, frosted glass glare,
+ * slide-up Quick View glass dock, and multi-image interactive switcher.
  * ==============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MasalaProduct } from '../../types';
 import { VegBadge } from './VegBadge';
 import { PackagePlaceholder } from './PackagePlaceholder';
@@ -27,6 +19,7 @@ interface SpiceCardProps {
 
 export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
   const { openProductModal } = useProducts();
+  const cardRef = useRef<HTMLDivElement>(null);
 
   // Normalize images array (multiple images support)
   const images: string[] =
@@ -44,7 +37,32 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
       ? Math.min(...product.weights.map((w) => w.price))
       : null;
 
-  // Manual prev/next navigation within card without opening modal
+  // Smooth 3D spring tilt & satin glass glare coordinates
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    const rotY = ((px - 0.5) * 9).toFixed(2);
+    const rotX = ((0.5 - py) * 8).toFixed(2);
+
+    el.style.setProperty('--rx', `${rotX}deg`);
+    el.style.setProperty('--ry', `${rotY}deg`);
+    el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+  };
+
+  const handleMouseLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--gx', '50%');
+    el.style.setProperty('--gy', '20%');
+  };
+
   const handleManualPrev = (e: React.MouseEvent) => {
     e.stopPropagation();
     setCurrentImgIndex((prev) => (prev - 1 + images.length) % images.length);
@@ -57,9 +75,15 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
 
   return (
     <div
+      ref={cardRef}
       className="product-card"
       onClick={() => openProductModal(product)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
+      {/* Frosted Satin Glass Glare Overlay */}
+      <div className="card-glass-glare" aria-hidden="true" />
+
       {/* 1. Top Badges Overlay */}
       {product.badge && (
         <div className={`product-badge-overlay ${product.badge.toLowerCase().includes('top') ? 'gold' : ''}`}>
@@ -72,8 +96,8 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
         <VegBadge type={product.dietaryType} showText={false} />
       </div>
 
-      {/* 3. Image Box (Uploaded Images Carousel ya Fallback Pouch Illustration) */}
-      <div className="product-card-top" style={{ position: 'relative', overflow: 'hidden' }}>
+      {/* 3. Image Stage */}
+      <div className="product-card-top">
         {images.length > 0 ? (
           <>
             <img
@@ -91,56 +115,20 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
 
             {/* Multiple Photos Count Indicator */}
             {images.length > 1 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '10px',
-                  left: '10px',
-                  background: 'rgba(30, 20, 10, 0.75)',
-                  color: '#FFFFFF',
-                  padding: '3px 8px',
-                  borderRadius: '12px',
-                  fontSize: '0.7rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  backdropFilter: 'blur(4px)',
-                  border: '1px solid rgba(212, 160, 23, 0.4)',
-                  zIndex: 2,
-                }}
-              >
+              <div className="card-photo-count">
                 <i className="fa-regular fa-images" style={{ color: 'var(--gold)' }}></i>
                 <span>{images.length}</span>
               </div>
             )}
 
-            {/* Manual Arrows (only if multiple images) */}
+            {/* Manual Arrows */}
             {images.length > 1 && (
               <>
                 <button
                   type="button"
                   onClick={handleManualPrev}
                   aria-label="Previous Photo"
-                  style={{
-                    position: 'absolute',
-                    left: '6px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: '26px',
-                    height: '26px',
-                    borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    color: 'var(--maroon)',
-                    border: '1px solid var(--gold)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    fontSize: '0.75rem',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
-                    zIndex: 3,
-                  }}
+                  className="card-carousel-arrow left"
                 >
                   <i className="fa-solid fa-chevron-left"></i>
                 </button>
@@ -148,48 +136,16 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
                   type="button"
                   onClick={handleManualNext}
                   aria-label="Next Photo"
-                  style={{
-                    position: 'absolute',
-                    right: '6px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    width: '26px',
-                    height: '26px',
-                    borderRadius: '50%',
-                    background: 'rgba(255, 255, 255, 0.9)',
-                    color: 'var(--maroon)',
-                    border: '1px solid var(--gold)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    fontSize: '0.75rem',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
-                    zIndex: 3,
-                  }}
+                  className="card-carousel-arrow right"
                 >
                   <i className="fa-solid fa-chevron-right"></i>
                 </button>
               </>
             )}
 
-            {/* Pagination Dots at Bottom of Image */}
+            {/* Pagination Dots */}
             {images.length > 1 && (
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '8px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  display: 'flex',
-                  gap: '5px',
-                  padding: '3px 8px',
-                  borderRadius: '10px',
-                  background: 'rgba(0, 0, 0, 0.45)',
-                  backdropFilter: 'blur(3px)',
-                  zIndex: 2,
-                }}
-              >
+              <div className="card-carousel-dots">
                 {images.map((_, idx) => (
                   <span
                     key={idx}
@@ -197,14 +153,7 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
                       e.stopPropagation();
                       setCurrentImgIndex(idx);
                     }}
-                    style={{
-                      width: idx === currentImgIndex ? '14px' : '6px',
-                      height: '6px',
-                      borderRadius: '3px',
-                      background: idx === currentImgIndex ? 'var(--gold)' : 'rgba(255, 255, 255, 0.55)',
-                      transition: 'all 0.25s ease',
-                      cursor: 'pointer',
-                    }}
+                    className={`card-dot ${idx === currentImgIndex ? 'active' : ''}`}
                   />
                 ))}
               </div>
@@ -217,18 +166,28 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
             dietaryType={product.dietaryType}
           />
         )}
+
+        {/* Slide-Up Frosted Quick View Dock */}
+        <div className="card-quickview-dock" aria-hidden="true">
+          <span>
+            <i className="fa-regular fa-eye"></i> Quick View
+          </span>
+          <span className="dock-packs">
+            {product.weights.length} {product.weights.length === 1 ? 'Pack' : 'Packs'}{' '}
+            <i className="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
       </div>
 
       {/* 4. Card Content Body */}
       <div className="product-card-body">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-          <span className="product-category-text" style={{ marginBottom: 0 }}>
+        <div className="card-meta-row">
+          <span className="product-category-text">
             {product.category.replace('-', ' ')}
           </span>
-          <span className="card-view-cue">
-            <span>View</span>
-            <i className="fa-solid fa-arrow-right card-action-arrow"></i>
-          </span>
+          {lowestPrice !== null && (
+            <span className="price-indicator">From ₹{lowestPrice}</span>
+          )}
         </div>
 
         <h3>{product.title}</h3>
@@ -239,19 +198,13 @@ export const SpiceCard: React.FC<SpiceCardProps> = ({ product }) => {
 
         <p className="product-description-snippet">{product.description}</p>
 
-        {/* 5. Pack Sizes & Pricing */}
+        {/* 5. Pack Sizes */}
         <div className="product-weights-chips">
           {product.weights.map((w, idx) => (
             <span key={idx} className="weight-chip">
               {w.weight}
             </span>
           ))}
-
-          {lowestPrice !== null && (
-            <span className="price-indicator">
-              From ₹{lowestPrice}
-            </span>
-          )}
         </div>
       </div>
     </div>
