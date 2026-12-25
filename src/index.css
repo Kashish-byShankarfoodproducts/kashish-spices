@@ -114,6 +114,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -126,11 +128,17 @@ body {
   background-color: var(--cream);
   color: var(--gray-700);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+#root {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 a {
@@ -508,15 +516,15 @@ input, textarea, select {
   }
 }
 
-@media (max-width: 860px) {
-  .desktop-nav-links {
+@media (max-width: 900px) {
+  .nav-links.desktop-nav-links {
     display: none;
   }
   .mobile-menu-toggle {
     display: flex;
   }
   .header {
-    height: 72px;
+    height: 68px;
   }
 }
 
@@ -2639,6 +2647,51 @@ input, textarea, select {
 
 /* ---------- Mobile Device Optimizations (60fps Glass & Spacing) ---------- */
 @media (max-width: 768px) {
+  .brand-logo {
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand-name {
+    font-size: 0.92rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-menu-toggle {
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .section {
+    padding: 48px 0;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
   .products-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 16px;
