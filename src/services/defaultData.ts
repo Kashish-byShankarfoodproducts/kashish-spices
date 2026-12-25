@@ -468,8 +468,8 @@ export const DEFAULT_PRODUCTS: MasalaProduct[] = [
  * Ye sab Admin Panel me live edit ho sakta hai.
  */
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
-  brandName: 'KASHISH BY M/S SHANKAR FOOD PRODUCTS',
-  shortBrand: 'Kashish Masale',
+  brandName: 'KASHISH BY SHANKAR FOOD PRODUCTS',
+  shortBrand: 'Kashish',
   logoUrl: '/images/kashish-logo.png',
   logoBgColor: '#FAF8ED',
   tagline: 'Purity & Taste, A Unique Blend',
@@ -478,7 +478,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   sinceYear: '2017',
 
   heroSubtitle: 'WELCOME TO SHANKAR FOOD PRODUCTS',
-  heroBrand: 'KASHISH MASALE',
+  heroBrand: 'KASHISH',
 
   companyName: 'Shankar Food Products',
   address: 'Packed & Marketed by: Shankar Food Products, Ghaziabad, Uttar Pradesh (U.P.), India-201013',

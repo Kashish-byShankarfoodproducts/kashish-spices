@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             )}
           </div>
           <div className="brand-title">
-            <span className="brand-name" style={{ fontSize: '1.12rem' }}>{siteConfig.shortBrand || 'Kashish Masale'}</span>
+            <span className="brand-name" style={{ fontSize: '1.12rem' }}>{siteConfig.shortBrand || 'Kashish'}</span>
             <span className="brand-sub" style={{ fontSize: '0.74rem' }}>BY {siteConfig.companyName}</span>
           </div>
         </div>

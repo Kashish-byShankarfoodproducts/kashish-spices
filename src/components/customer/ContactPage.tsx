@@ -134,11 +134,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onHomeClick }) => {
       if (accessKey) {
         const payload: Record<string, any> = {
           access_key: accessKey,
-          from_name: `${siteConfig.shortBrand || 'Kashish Masale'} Website`,
+          from_name: `${siteConfig.shortBrand || 'Kashish'} Website`,
           name: formData.name,
           phone: formData.phone,
           email: formData.email || 'Not provided',
-          subject: `[${siteConfig.shortBrand || 'Kashish Masale'}] ${formData.subject}: ${formData.name}`,
+          subject: `[${siteConfig.shortBrand || 'Kashish'}] ${formData.subject}: ${formData.name}`,
           message: formData.message,
         };
 

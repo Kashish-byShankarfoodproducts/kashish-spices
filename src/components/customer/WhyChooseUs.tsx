@@ -56,17 +56,6 @@ export const WhyChooseUs: React.FC = () => {
                 textAlign: 'center',
                 border: '1px solid var(--gray-200)',
                 boxShadow: 'var(--shadow-sm)',
-                transition: 'all 0.3s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-6px)';
-                e.currentTarget.style.borderColor = 'var(--gold)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-gold)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'var(--gray-200)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
               }}
             >
               <div

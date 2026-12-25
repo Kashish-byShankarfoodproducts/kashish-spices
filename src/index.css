@@ -684,18 +684,11 @@ input, textarea, select {
   border: 1.5px solid rgba(212, 160, 23, 0.35);
   overflow: hidden;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-  transition: all var(--transition-base);
   display: flex;
   flex-direction: column;
   position: relative;
   cursor: pointer;
   -webkit-font-smoothing: antialiased;
-}
-
-.product-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-  box-shadow: var(--shadow-md), 0 0 25px rgba(212, 160, 23, 0.35);
 }
 
 .product-card-top {
@@ -710,10 +703,6 @@ input, textarea, select {
   padding: 0;
 }
 
-.product-card:hover .placeholder-spice-img {
-  transform: scale(1.08);
-}
-
 [data-theme="dark"] .product-card-top {
   background: radial-gradient(circle at 50% 40%, rgba(212, 160, 23, 0.22) 0%, rgba(15, 5, 5, 0.9) 100%);
 }
@@ -722,11 +711,6 @@ input, textarea, select {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  transition: transform var(--transition-smooth);
-}
-
-.product-card:hover .product-card-top img {
-  transform: scale(1.08);
 }
 
 .product-badge-overlay {
